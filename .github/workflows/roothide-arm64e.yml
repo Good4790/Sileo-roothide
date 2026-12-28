@@ -1,5 +1,10 @@
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'runner label (macos-15 / macos-14 / macos-13)'
+        required: false
+        default: 'macos-15'
   push:
     branches: [ main ]
     tags: [ 'roothide-*' ]
@@ -9,7 +14,7 @@ name: Build RootHide (arm64e)
 jobs:
   arm64e:
     name: Sileo iphoneos-arm64e (RootHide + ElleKit)
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 60
     steps:
       - name: Checkout
