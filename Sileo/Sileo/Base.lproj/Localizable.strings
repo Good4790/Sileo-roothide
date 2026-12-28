@@ -690,3 +690,4 @@
 "Source_Error_TLS" = "TLS certificate check failed, a proxy may be swapping the certificate. Check your proxy settings.";
 "Source_Error_Network" = "Network unreachable or timing out. Check your connection, DNS or proxy.";
 "Source_Using_Cached_Index" = "Network unreachable, keeping the last cached index for %@";
+"FixingDpkg_Show_Output" = "Show Output";

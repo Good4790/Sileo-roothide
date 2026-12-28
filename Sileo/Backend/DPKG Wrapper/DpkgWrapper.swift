@@ -49,18 +49,66 @@ enum pkgpriority: String {
 
 class DpkgWrapper {
 
+    /// 判断 dpkg 是否真的处在“未完成”状态。
+    ///
+    /// 只看 `/var/lib/dpkg/updates/` 里有没有数字文件是不够的：安装意外中断后，
+    /// 用户手动把这些坏包从 status / status-old 里删掉，日志文件却还留在原地，
+    /// 于是每次启动都会被当成“被中断”，弹出没有按钮的修复弹窗把整个 App 卡住。
+    /// 所以这里逐份读日志，只认那些仍然指向当前 status 里真实软件包的条目，
+    /// 剩下的孤儿日志挪到旁边留档，不再触发修复。
     public class func dpkgInterrupted() -> Bool {
         let updatesDir = CommandPath.dpkgDir.appendingPathComponent("updates/")
-        var interrupted = false
         guard let contents = try? FileManager.default.contentsOfDirectory(atPath: updatesDir.absoluteURL.path) else {
-            return interrupted
+            return false
         }
-        for file in contents {
-            if CharacterSet.decimalDigits.isSuperset(of: CharacterSet(charactersIn: file)) {
-                interrupted = true
+        let journals = contents.filter { !$0.isEmpty && CharacterSet.decimalDigits.isSuperset(of: CharacterSet(charactersIn: $0)) }
+        guard !journals.isEmpty else { return false }
+
+        let installed = PackageListManager.shared.installedPackages
+        var live = false
+        var stale: [String] = []
+        for file in journals {
+            let path = updatesDir.appendingPathComponent(file).path
+            guard let data = FileManager.default.contents(atPath: path),
+                  let text = String(data: data, encoding: .utf8) else {
+                // 读不了就先当作还在处理，交给 dpkg --configure -a 判断，绝不误删。
+                live = true
+                continue
+            }
+            let names = text.components(separatedBy: "\n").compactMap { line -> String? in
+                guard line.hasPrefix("Package:") else { return nil }
+                let value = line.replacingOccurrences(of: "Package:", with: "")
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                return value.isEmpty ? nil : value
+            }
+            if names.isEmpty {
+                // 空日志没有任何待做的事，也不会被 dpkg 用上。
+                if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { stale.append(file) }
+                continue
+            }
+            if names.contains(where: { installed[$0] != nil }) {
+                live = true
+            } else {
+                stale.append(file)
             }
         }
-        return interrupted
+        if !stale.isEmpty { quarantineStaleJournals(stale, in: updatesDir) }
+        return live
+    }
+
+    /// 把指向已删除软件包的 dpkg 日志挪到 `<dpkg>/` 下的备份目录，原样保留可回滚。
+    private class func quarantineStaleJournals(_ files: [String], in updatesDir: URL) {
+        let backupDir = CommandPath.dpkgDir.appendingPathComponent(".sileo-stale-journals").path
+        _ = spawnAsRoot(args: ["/bin/mkdir", "-p", backupDir])
+        for file in files {
+            let source = updatesDir.appendingPathComponent(file).path
+            let target = backupDir + "/" + file
+            var result = spawnAsRoot(args: ["/bin/mv", "-f", source, target])
+            if result.0 != 0 {
+                result = spawnAsRoot(args: ["/usr/bin/mv", "-f", source, target])
+            }
+            NSLog("SileoLog: SileoEnhance stale dpkg journal \(file) quarantined (status=\(result.0))")
+        }
     }
  
     public static var architecture: DPKGArchitecture = {

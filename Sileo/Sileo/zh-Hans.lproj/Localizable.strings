@@ -696,3 +696,4 @@
 "Source_Error_TLS" = "TLS 证书校验失败，可能有代理在中间替换证书，请检查代理设置。";
 "Source_Error_Network" = "网络不可达或超时，请检查网络、DNS 或代理。";
 "Source_Using_Cached_Index" = "网络不可达，已沿用上次缓存的索引：%@";
+"FixingDpkg_Show_Output" = "查看详细输出";

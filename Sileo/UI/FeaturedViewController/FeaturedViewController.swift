@@ -10,6 +10,8 @@ import Foundation
 import Evander
 
 final class FeaturedViewController: SileoViewController, UIScrollViewDelegate, FeaturedViewDelegate {
+    /// 后台修复 dpkg 同一时刻只跑一次，避免每次切回首页都再 spawn 一个。
+    fileprivate static var dpkgRepairRunning = false
     private var profileButton: UIButton?
     @IBOutlet var scrollView: UIScrollView?
     @IBOutlet var activityIndicatorView: UIActivityIndicatorView?
@@ -90,37 +92,41 @@ final class FeaturedViewController: SileoViewController, UIScrollViewDelegate, F
             
             if (DpkgWrapper.dpkgInterrupted() || foundBroken) && !UserDefaults.standard.bool(forKey: "uicacheRequired")
             {
-                DispatchQueue.main.sync {
-                    let alertController = UIAlertController(title: String(localizationKey: "FixingDpkg.Title", type: .error),
-                                                            message: String(localizationKey: "FixingDpkg.Body", type: .error),
-                                                            preferredStyle: .alert)
-                    self.present(alertController, animated: true, completion: nil)
-                }
-                
+                // 修复挪到后台，绝不再用一个没有按钮的弹窗挡住整个 App：
+                // 以前 dpkg --configure 一旦报错或卡住，Sileo 就完全没法用了。
+                guard !FeaturedViewController.dpkgRepairRunning else { return }
+                FeaturedViewController.dpkgRepairRunning = true
                 DispatchQueue.global(qos: .default).async {
                     let (status, output, errorOutput) = spawnAsRoot(args: [CommandPath.dpkg, "--configure", "-a"])
                     PackageListManager.shared.reloadInstalled()
                     DownloadManager.shared.reloadData(recheckPackages: true)
+                    NSLog("SileoLog: SileoEnhance dpkg --configure -a status=\(status) output=\(output) error=\(errorOutput)")
+                    FeaturedViewController.dpkgRepairRunning = false
+                    guard status != 0 else { return }
                     DispatchQueue.main.async {
-                        self.dismiss(animated: true) {
-                            if status != 0 {
-                                let errorAttrs = [NSAttributedString.Key.foregroundColor: Dusk.errorColor]
-                                let errorString = NSMutableAttributedString(string: errorOutput, attributes: errorAttrs)
-                                
-                                let stringAttrs = [NSAttributedString.Key.foregroundColor: Dusk.foregroundColor]
-                                let mutableAttributedString = NSMutableAttributedString(string: output, attributes: stringAttrs)
-                                mutableAttributedString.append(NSAttributedString(string: "\n"))
-                                mutableAttributedString.append(errorString)
-                                
-                                let errorsVC = SourcesErrorsViewController(nibName: "SourcesErrorsViewController", bundle: nil)
-                                errorsVC.attributedString = mutableAttributedString
-                                
-                                let navController = UINavigationController(rootViewController: errorsVC)
-                                navController.navigationBar.barStyle = .blackTranslucent
-                                navController.modalPresentationStyle = .formSheet
-                                self.present(navController, animated: true, completion: nil)
-                            }
-                        }
+                        guard self.viewIfLoaded?.window != nil,
+                              self.presentedViewController == nil || self.presentedViewController is SourcesErrorsViewController else { return }
+                        let text = [output, errorOutput].filter { !$0.isEmpty }.joined(separator: "\n")
+                        let alert = UIAlertController(title: String(localizationKey: "FixingDpkg.Title", type: .error),
+                                                      message: text.isEmpty ? String(localizationKey: "FixingDpkg.Body", type: .error) : text,
+                                                      preferredStyle: .alert)
+                        // 必须能关掉：关掉之后 App 照样能用，下次启动会再试一次。
+                        alert.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .cancel))
+                        alert.addAction(UIAlertAction(title: String(localizationKey: "FixingDpkg_Show_Output"), style: .default) { _ in
+                            let errorAttrs = [NSAttributedString.Key.foregroundColor: Dusk.errorColor]
+                            let errorString = NSMutableAttributedString(string: errorOutput, attributes: errorAttrs)
+                            let stringAttrs = [NSAttributedString.Key.foregroundColor: Dusk.foregroundColor]
+                            let mutableAttributedString = NSMutableAttributedString(string: output, attributes: stringAttrs)
+                            mutableAttributedString.append(NSAttributedString(string: "\n"))
+                            mutableAttributedString.append(errorString)
+                            let errorsVC = SourcesErrorsViewController(nibName: "SourcesErrorsViewController", bundle: nil)
+                            errorsVC.attributedString = mutableAttributedString
+                            let navController = UINavigationController(rootViewController: errorsVC)
+                            navController.navigationBar.barStyle = .blackTranslucent
+                            navController.modalPresentationStyle = .formSheet
+                            self.present(navController, animated: true, completion: nil)
+                        })
+                        self.present(alert, animated: true, completion: nil)
                     }
                 }
             } else {
