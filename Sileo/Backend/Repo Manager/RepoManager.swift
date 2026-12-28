@@ -631,7 +631,7 @@ final class RepoManager {
             if nsError.domain == NSURLErrorDomain {
                 switch nsError.code {
                 // -1200…-1206 都是 SecureTransport 报的证书/握手问题
-                case -1200...-1206:
+                case -1200 ... -1206:
                     return String(localizationKey: "Source_Error_TLS")
                 case NSURLErrorTimedOut,
                      NSURLErrorCannotConnectToHost,
