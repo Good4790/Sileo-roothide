@@ -1,0 +1,692 @@
+/* 
+  Localizable.strings
+  Sileo
+
+  Created by AppleBetas on 2018-12-27.
+  Copyright © 2018 CoolStar. All rights reserved.
+ 
+ LOCALISATIONS
+*/
+
+// Common Prompts
+"Backup_Menu_Backup" = "Back Up";
+"Backup_Menu_Restore" = "Restore";
+"Backup_Menu_Manage" = "Manage Backups";
+"Backup_Task_List" = "Task List";
+"Backup_Task_Complete_Action" = "View Installation Completion Actions";
+"Backup_Task_Running" = "Running tasks in order…";
+"Backup_Packages" = "Back Up Packages";
+"Backup_Task_Search" = "Search name or identifier";
+"Backup_Task_Manage" = "Select Multiple";
+"Backup_Task_Clear_Selected" = "Clear Selected";
+"Backup_Task_Select_All" = "Select All";
+"Backup_Task_Remove" = "Remove Task";
+"Backup_Task_Remove_Count" = "Remove Selected (%d)";
+"Backup_Task_Select_Visible" = "Select Visible";
+"Backup_Task_Deselect_Visible" = "Deselect Visible";
+"Backup_Task_Clear" = "Clear List";
+"Backup_Task_Clear_Message" = "Remove all tasks, including those hidden by search or filters. Existing backups will not be deleted and packages will not be uninstalled. Completed operations will not be undone.";
+"Backup_Task_Empty" = "The task list is empty";
+"Backup_Task_No_Matches" = "No matching tasks";
+"Backup_Task_Dependency_Removed" = "Cannot satisfy dependency %@: required task %@ was removed. Reopen the restore list and keep this dependency before starting.";
+"Backup_Task_Preserved" = "Completed backups have been kept at: %@";
+"Backup_Task_Start_All" = "Start All";
+"Backup_Task_Pause_All" = "Pause All";
+"Backup_Task_Start" = "Start";
+"Backup_Task_Retry" = "Retry";
+"Backup_Task_Pause" = "Pause";
+"Backup_Task_Pause_Requested" = "Pause requested; waiting at a safe boundary. Tap Start to resume.";
+"Backup_Task_Ready" = "Ready. Start a task or all tasks; dependencies run first.";
+"Backup_Task_Preparing" = "Preparing tasks and checking dependencies…";
+"Backup_Task_Dependency_Unavailable" = "Dependency unavailable: %@. No compatible candidate can be safely installed from the configured sources.";
+"Backup_Task_Waiting" = "Waiting";
+"Backup_Task_Not_Executed" = "Not executed: the operation stopped.";
+"Backup_Task_Archiving" = "Creating package archive";
+"Backup_Task_Processing" = "Processing archive";
+"Backup_Task_Downloading" = "Downloading archive";
+"Backup_Task_Cancelling" = "Waiting for the current operation to finish…";
+"Backup_Task_All" = "All (%d)";
+"Backup_Task_Success" = "Success (%d)";
+"Backup_Task_Failure" = "Failure (%d)";
+"Deck_Title" = "Task Center";
+"Deck_Prepare" = "Prepare";
+"Task_Node_Convert" = "Convert";
+"Task_Node_Mixed" = "Apply";
+"Task_Node_Converting_Count" = "Converting %d packages";
+"Task_Node_Failure_Count" = "%d failed";
+"Task_Node_Active_Count" = "%d still active";
+"Task_Node_Restore_Sequence" = "Preparing and installing packages one at a time";
+"Task_Node_Cancelled" = "Cancelled";
+"Task_Node_State_waiting" = "Waiting";
+"Task_Node_State_running" = "In progress";
+"Task_Node_State_complete" = "Completed";
+"Task_Node_State_failed" = "Failed";
+"Task_Node_State_cancelled" = "Cancelled";
+"Task_Operation_Install_Stage" = "Install";
+"Task_Operation_Update_Stage" = "Update";
+"Task_Operation_Reinstall_Stage" = "Reinstall";
+"Task_Operation_Downgrade_Stage" = "Downgrade";
+"Task_Operation_Remove_Stage" = "Remove";
+"Deck_Download" = "Download";
+"Deck_Execute" = "Apply";
+"Deck_Executing" = "Applying changes";
+"Deck_Waiting_Result" = "Waiting for final result";
+"Deck_Peek_Title" = "Task preview";
+"Deck_Open" = "Open task center";
+"Deck_Collapse" = "Continue browsing";
+"Task_Title" = "Downloads & Installation";
+"Task_Operation_Install" = "Install %ld";
+"Task_Operation_Update" = "Update %ld";
+"Task_Operation_Reinstall" = "Reinstall %ld";
+"Task_Operation_Downgrade" = "Downgrade %ld";
+"Task_Operation_Remove" = "Remove %ld";
+"Task_Operation_Install_Running" = "Installing %@";
+"Task_Operation_Update_Running" = "Updating %@";
+"Task_Operation_Reinstall_Running" = "Reinstalling %@";
+"Task_Operation_Downgrade_Running" = "Downgrading %@";
+"Task_Operation_Remove_Running" = "Removing %@";
+"Task_Operation_Install_Completed" = "Installed";
+"Task_Operation_Update_Completed" = "Updated";
+"Task_Operation_Reinstall_Completed" = "Reinstalled";
+"Task_Operation_Downgrade_Completed" = "Downgraded";
+"Task_Operation_Remove_Completed" = "Removed";
+"Task_Result_Unconfirmed" = "Check log to confirm result";
+"Task_Title_Removal" = "Uninstall";
+"Task_Title_Mixed" = "Downloads, Installation & Removal";
+"Task_Attention" = "Needs attention";
+"Task_Finish_Action_Failed" = "The completion action did not finish. You can retry using the completion button or return later.";
+"Task_Install_Issue" = "Task results need review";
+"Task_Completed" = "All tasks completed";
+"Task_Check_Log" = "Check the installation log before continuing.";
+"Task_Finish_Hint" = "Review the results, then choose the next step below.";
+"Task_Installing" = "Applying your changes";
+"Task_Keep_Open" = "Please wait while the plugin packages are processed.";
+"Task_Issue_Count" = "%ld items need attention";
+"Task_Resolve_Dependencies" = "Resolve the dependency issues below before confirming.";
+"Task_Download_Issue" = "Download incomplete";
+"Task_Download_Failure_Summary" = "%ld other items downloaded; installation has not started.";
+"Task_Download_Count" = "Downloaded %ld of %ld";
+"Task_Ready" = "Ready when you are";
+"Task_Summary" = "%ld to install or update · %ld to remove";
+"Task_View_Log" = "View log";
+"Task_Retry_Failed" = "Retry failed downloads";
+"Task_Install_Update" = "Install / Update";
+"Task_Downloaded" = "Downloaded";
+"Task_Dependency" = "Dependency";
+"Task_Step_Preparing" = "Preparing %@";
+"Task_Step_Unpacking" = "Unpacking %@";
+"Task_Step_Configuring" = "Configuring %@";
+"Task_Step_Removing" = "Removing %@";
+"Task_Step_Triggers" = "Processing triggers for %@";
+"Source_Copied_To_Clipboard" = "Copied to clipboard";
+"Source_Lock" = "Lock";
+"Source_Unlock" = "Unlock";
+"Package_Download_Size" = "Package size";
+"Package_Installed_Size" = "Installed size";
+"About" = "About";
+"Close" = "Close";
+"Double tap to open." = "Double tap to open.";
+"Untitled_Repo" = "Untitled Repo";
+"OK" = "OK";
+"Done" = "Done";
+"Done_Editing" = "Done";
+"More_Info" = "More Info";
+"Loading" = "Loading…";
+"Share" = "Share";
+"Delete" = "Delete";
+"Cancel" = "Cancel";
+"Acknowledge" = "Acknowledge";
+"Remove" = "Remove";
+"Sileo_Team" = "Sileo Team";
+"Warning" = "Warning";
+"Edit" = "Edit";
+"Why" = "Why";
+"Deny" = "Deny";
+"Accept" = "Accept";
+
+// Popup messages
+"Background_App_Refresh" = "Background App Refresh";
+"Background_App_Refresh_Message" = "For the best and fastest experience, it is recommended to enable background app refresh. You can also get notifications when your tweaks are updated!";
+"Upgrade_All_Shortcut_Processing_Message" = "Refreshing all sources and updating all packages...";
+
+// Statuses for queued/downloading packages. Shown under their name in the queue/status popup.
+"Installing_Package_Status" = "Installing";
+"Downloading_Package_Status" = "Downloading";
+"Queued_Package_Status" = "Queued";
+"Ready_Status" = "Ready";
+"Removal_Queued_Package_Status" = "Queued for Removal";
+"Download_Starting" = "Starting…";
+"Download_Progress" = "%@ of %@"; // first %@ = amount downloaded, second %@ = total to download
+
+"Essential_Warning" = "The following packages are listed as essential/required: %@\n Removing these could cause irreversible damage to your device and may require you to restore. Only continue if you are certain you know what you're doing.";
+
+"Queue_Confirm_Button" = "Confirm";
+"Queue_Clear_Button" = "Clear Queue";
+"Queue_Cancel_Downloads" = "Cancel Downloads";
+
+"Package_Upgrade_Action" = "Update";
+"Package_Downgrade_Action" = "Downgrade";
+"Package_Reinstall_Action" = "Reinstall";
+"Package_Uninstall_Action" = "Uninstall";
+"Package_Modify_Action" = "Actions";
+"Package_Get_Action" = "Install";
+"Package_Queue_Action" = "Queue";
+"Package_Cancel_Action" = "Cancel";
+"Package_Paid" = "Paid";
+
+"Package_Share_Action" = "Share Package…";
+"Package_Developer_Find_Action" = "More by this Developer";
+"Package_Support_Action" = "Support";
+"Package_Hold_Enable_Action" = "Block Updates";
+"Package_Hold_Restore_Error" = "Failed to restore blocked updates for %@: %@";
+"Package_Hold_Disable_Action" = "Unblock Updates";
+"Package_Wishlist_Add" = "Add to Wishlist";
+"Package_Wishlist_Remove" = "Remove from Wishlist";
+"Wishlist" = "Wishlist";
+
+"No_New_Packages" = "No New Packages";
+"News_Check_Later" = "There are no new packages indexed yet. Come back in a few hours and you should see packages start showing up here as repos get updated.";
+
+// Headings for sections in the queue/status popup.
+"Queued_Install_Heading" = "Install";
+"Queued_Uninstall_Heading" = "Uninstall";
+"Queued_Update_Heading" = "Update";
+"Download_Errors_Heading" = "Errors";
+
+"Installed_Heading" = "Installed";
+"Updates_Heading" = "Updates";
+"Upgrade_All_Button" = "Update All";
+"Package_Search.Placeholder" = "Search for Packages";
+"Sort_Name" = "Name";
+"Sort_Date" = "Date";
+"Sort_Install_Size" = "Installed Size";
+"Sort_By" = "Sort by:";
+
+"Package_Unavailable" = "Package Unavailable";
+"Package_By_Author" = "%@ by %@"; // first %@ = package name, second %@ = author name
+"By_Author" = "by %@"; // %@ = author name
+"Packages_By_Author" = "Packages by %@"; // %@ = author name
+
+"Featured_Page" = "Featured";
+"News_Page" = "New";
+"Sources_Page" = "Sources";
+"Packages_Page" = "Packages";
+"Search_Page" = "Search";
+"Search_History" = "Recently Searched";
+"Clear_Search_History" = "Clear";
+"Refreshing_Sources_Page" = "Refreshing Sources";
+"Package_Installed_Files_Page" = "Installed Files";
+"Refresh" = "Refresh";
+"Remove" = "Remove";
+
+"All_Packages.Title" = "All Packages";
+"All_Packages.Cell_Subtitle" = "See all packages from your sources";
+
+"All_Categories" = "All Categories";
+"Internal_Repo" = "Internal Repos";
+"External_Repo" = "External Repos";
+"Ignored Updates" = "Blocked Updates";
+
+"Repos" = "Repositories";
+"Repo" = "Repository";
+
+"Add_Source.Title" = "Add Source";
+"Add_Source.Body" = "Add APT URL";
+"Add_Source.Button.Add" = "Add Source";
+"Import_Sources_File" = "Batch Import Jailbreak Sources";
+"Import_Sources_Empty" = "No source could be read from what was picked.";
+"Search_Sources" = "Search Sources";
+"Search_Sources.Placeholder" = "Search by source name or URL";
+"Search_Sources.None" = "No source has been added yet.";
+"Import_Irisin_Failed" = "The Irisin repository file is invalid or contains no valid sources.";
+"Add_Dist_Repo" = "Add Dist Repo";
+"Incorrect_Repo" = "%@ does not appear to be a valid repo⁉️ The repo may be offline or you may have entered it incorrectly. Do you want to add it anyway?";
+
+"Auto_Add_Pasteboard_Sources.Button.Manual" = "Enter Manually";
+
+"Untitled_Form" = "Untitled Form";
+"Form_Submitted.Default_Title" = "Submitted Form";
+"Form_Submitted.Default_Body" = "The form was submitted successfully.";
+
+"Web_Depiction_Deprecated_Warning" = "Web View depictions are deprecated. Please contact the repo maintainer about updating to native depictions.";
+
+"Package_Details_Tab" = "Details";
+"Package_Changelog_Tab" = "Changelog";
+"Package_No_Description_Available" = "No description is available for this package.";
+"Package_Changelogs_Unavailable" = "Changelogs are not available for this package.";
+
+"Installed_Package_Header" = "Installed Package";
+"Installed_Packages" = "Installed Packages";
+"Version" = "Version";
+"Show_Package_Contents_Button" = "Show Package Contents";
+
+"Licenses_Page_Title" = "Licenses";
+"Alternate_Icon_Title" = "Alternate Icons";
+
+"Settings_Payment_Provider_Heading" = "Payment Providers";
+"Settings_Translations_Heading" = "Translations";
+
+"Settings_Payment_Provider.Purchases_Heading" = "Purchases";
+"Settings_Payment_Provider.No_Purchases" = "No purchases";
+"Authenticate_To_Purchase" = "Authenticate to complete your purchase";
+
+"Settings" = "Settings";
+"Settings_Page_Title" = "Settings";
+"Dark_Mode_Toggle" = "Dark Mode";
+"Theme" = "Theme";
+"Tint_Color" = "Tint Color";
+"Reset_Tint_Color" = "Reset Tint Color";
+"Auto_Complete_Queue" = "Auto Complete Queue";
+"Show_Search_History" = "Show Search History";
+"Auto_Confirm_Upgrade_All_Shortcut" = "Auto Confirm Update All Shortcut";
+"Swipe_Actions" = "Swipe Actions";
+"Show_Provisional" = "Show Packages From Canister";
+"Show_Ignored_Updates" = "Show Blocked Updates";
+"Developer_Mode" = "Developer Mode";
+"Pog_Developer" = "You are now a developer!";
+"Developer_Mode_Explain" = "Developer Mode disables the HTTPS requirement of the Payment API.";
+"Auto_Refresh_Sources" = "Auto Refresh Sources";
+"iCloud_Profile" = "Show iCloud Picture in Featured";
+"Cache_Size" = "Cache Size";
+"Clear_Cache" = "Clear Network Cache";
+"Clear_Cache_Message" = "Do you want to clear the network cache? This will free %@";
+"Language" = "Language";
+"Use_System_Language" = "Use System Language";
+"Apply_Changes" = "Apply Changes";
+"Apply_Changes_Confirm" = "Applying Changes will require a restart of Sileo";
+"Help_Translate" = "Help Translate Sileo";
+"Always_Show_Install_Log" = "Always Show Install Log";
+"Auto_Show_Queue" = "Show Queue on Update All";
+
+"Sileo_Light" = "Sileo Light";
+"Sileo_Dark" = "Sileo Dark";
+"Sileo_Adaptive" = "Sileo Adaptive";
+"System" = "System";
+"Theme_Settings" = "Theme Settings";
+
+"Manage_Themes" = "Manage Themes";
+"Create_Theme" = "Create Theme";
+"Import_Themes" = "Import Themes";
+"Theme_Name" = "Theme name";
+"Export_Themes" = "Export Themes";
+
+"Background_Color" = "Background Color";
+"Secondary_Background_Color" = "Secondary Background Color";
+"Label_Color" = "Label Color";
+"Highlight_Color" = "Highlight Color";
+"Seperator_Color" = "Seperator Color";
+"Header_Color" = "Header Color";
+"Banner_Color" = "Banner Color";
+
+
+"Cydia_Sign_In" = "Sign in to Cydia Store";
+"Payment_Provider_Signed_In" = "Signed in";
+"Payment_Provider_Signed_In_With_Name" = "Signed in as %@"; // %@ = user's name
+"Payment_Provider_Sign_Out" = "Sign out";
+"Payment_Provider_Sign_Out_Confirm.Title" = "Sign out of %@"; // %@ = payment provider name
+"Payment_Provider_Sign_Out_Confirm.Body" = "You will no longer be able to download your purchased packages until you sign back in.";
+
+"Show_Install_Details" = "Show Details";
+"Hide_Install_Details" = "Hide Details";
+"Open_In_Filza" = "Open in Filza";
+"Copy_Path" = "Copy Path";
+
+"After_Install_Relaunch" = "Restart Sileo";
+"After_Install_Respring" = "Restart SpringBoard";
+"After_Install_Reboot" = "Restart Userspace";
+"After_Install_Relaunch_Later" = "Restart Sileo Later";
+"After_Install_Respring_Later" = "Restart SpringBoard Later";
+"After_Install_Reboot_Later" = "Restart Userspace Later";
+
+"Dangerous_Repo.Title" = "Dangerous Repo";
+"Dangerous_Repo.Body" = "You are attempting to add a repository that is known to be harmful for reasons such as piracy, illegal content, or malware.\n\nRepositories marked as harmful often distribute software with unexpected effects, whether in the form of paid packages for free or other malicious packages. This can have lasting effects on your device and privacy, even sometimes affecting your ability to jailbreak. We recommend that you exercise extreme caution to avoid harmful software.";
+"Dangerous_Repo.Continue" = "I accept the risks, continue";
+"Dangerous_Repo.Cancel" = "Take me back to safety";
+"Dangerous_Repo.Last_Chance.Title" = "Add Harmful Repo?";
+"Dangerous_Repo.Last_Chance.Body" = "Dangerous repositories can have devastating effects on your ability to use your device or jailbreak. We strongly recommend that you go back for your own safety. Are you sure you want to add %@?"; // %@ = repo url
+"Dangerous_Repo.Last_Chance.Continue" = "Continue";
+"Dangerous_Repo.Last_Chance.Cancel" = "Go back";
+
+// All export-based strings
+"Export" = "Export";
+"Export_Packages" = "Would you like to export your packages list? This will copy all package names and their versions to your clipboard.";
+"Export_Sources" = "Would you like to export your source list? This will copy all source URLs to your clipboard.";
+"Export_Yes" = "Yes, copy.";
+"Export_No" = "No, cancel.";
+
+// Depcitions
+"View_Depiction" = "View Depiction";
+
+"Copy_ID" = "Copy ID";
+"Canister_Policy" = "Canister Privacy Policy";
+"Download_Analytics" = "Download Analytics";
+"Provided_Canister" = "Provided by Canister";
+"Data_Collected" = "Data collected is used to update the featured page and various recommendation sources.";
+"Change_Later" = "You can always change your choice later.";
+"Whats_Collected" = "What's Collected";
+"Non_Identifying" = "Only package and non-identifying device information is collected.";
+"Privacy_Policy" = "Privacy Policy";
+"Compatibility_Mode_Update" = "Compatibility Mode Update";
+"Compat_Converting" = "Preparing…";
+"Compat_Convert_Failed" = "Conversion Failed";
+"Compat_Not_Convertible" = "This package cannot be converted automatically.\n\nPlease contact its developer to update it for roothide.";
+"Compat_Disabled_Message" = "This package has not been updated for roothide. You can contact its developer, or turn on Compatibility Mode Update in Settings to convert it automatically.";
+"Compat_Unsupported_Arch" = "%@ packages cannot be converted.";
+"Compat_Tool_Missing" = "The required tool \"%@\" is not installed.";
+"Compat_Not_Updated_Message" = "This package has not been updated for roothide and cannot be converted automatically. Please contact its developer.";
+"Not_Supported" = "Not Supported";
+"Package_Architecture" = "Architecture: %@";
+"Package_Choose_Version" = "Select Version";
+"Package_Select_Version" = "Select Version";
+"Package_Download_Deb" = "Download Installer Package";
+"Package_Advanced_Actions" = "Advanced";
+"Package_View_Info" = "View Package Info";
+"Package_Downloading" = "Downloading…";
+
+/* Install flow */
+"Updating_Icon_Cache" = "Updating Icon Cache";
+"No_RootHide_Packages" = "No RootHide Package(s)";
+"Bad_Deb_Title" = "Bad Deb";
+"Bad_Deb_Message" = "The provided deb file could not be read";
+"Xina_Unsupported_Title" = "XinaA15 no longer supported";
+"Xina_Unsupported_Message" = "XinaA15 is no longer supported by Sileo, as recent changes make it impossible for Sileo to support XinaA15 in a functional manner. Please remove XinaA15 and switch to Fugu15 Max.";
+"Xina_Unsupported_Guide" = "Guide";
+"Compat_Reading_Metadata" = "Reading package metadata";
+"Compat_Metadata_Enumerate_Failed" = "Unable to enumerate extracted package";
+"Compat_Metadata_Permissions_Failed" = "Unable to read permissions or ownership for %@";
+"Compat_MachO_Malformed" = "Malformed Mach-O file";
+"Compat_MachO_No_Room" = "No room in the Mach-O header for the new load commands";
+
+/* Dependency conflict types shown in the queue */
+"Conflict_Depends" = "Depends";
+"Conflict_PreDepends" = "PreDepends";
+"Conflict_Recommends" = "Recommends";
+"Conflict_Conflicts" = "Conflicts";
+"Conflict_Replaces" = "Replaces";
+"Floating_Tab_Bar" = "Floating Tab Bar";
+"Auto_Translate_Depictions" = "Auto-Translate";
+"Depiction_Translation_Progress" = "Translating…";
+"Depiction_Translation_Finished_System" = "System translation complete.";
+"Depiction_Translation_Failed_Inline" = "Translation incomplete. Untranslated text is shown as written.";
+"Auto_Translate_Depictions_Explain" = "Automatically translate native package descriptions and changelogs into Simplified Chinese. System translation may send the text to Apple servers.";
+"Auto_Translate_Depictions_Unavailable" = "Sileo could not access system translation into Simplified Chinese on this device.";
+"Depiction_Translation_Menu" = "Translate";
+"Depiction_Translation_Original" = "Original";
+"Depiction_Translation_Translated" = "Translated";
+"Depiction_Translation_Compared" = "Compared";
+"Depiction_Translation_Source" = "Source Language";
+"Depiction_Translation_Target" = "Target Language";
+"Depiction_Translation_Detect" = "Detect Language";
+"Depiction_Translation_Consent" = "Translate the native description and changelog on this page? System translation may send the text to Apple servers.";
+"Depiction_Translation_No_Languages" = "No languages available";
+"Remove_Broken_Sources" = "Remove Broken Sources";
+"Remove_Broken_Sources.Title" = "Remove Broken Sources?";
+"Remove_Broken_Sources.Message" = "Sources that could not be loaded will be removed. This cannot be undone.";
+"Remove_Broken_Sources.Confirm" = "Remove All";
+"No_Broken_Sources" = "No broken sources";
+"Broken_Sources_Removed" = "Broken sources removed";
+"Broken_Sources_Refreshing" = "Sources are still loading or refreshing. Try again when it has finished.";
+"Batch_Import_Packages" = "Batch Import Packages";
+"Batch_Import_Packages_No_Deb" = "No .deb file was selected.";
+"Batch_Import_Packages_Failed" = "None of the selected packages could be read. %lu file(s) were skipped.";
+"Batch_Import_Packages_Reading" = "Reading packages…";
+"Batch_Import_Packages_Queued" = "%lu package(s) queued";
+
+/* Removed sources */
+"Removed_Sources_Title" = "Removed Sources";
+"Removed_Sources_Header_Count" = "%lu removed source(s). Pick the ones to restore.";
+"Removed_Sources_Empty" = "Nothing here yet. A source removed with a swipe is kept in this list, so it can be put back.";
+"Removed_Sources_Add" = "Add to Sources";
+"Removed_Sources_Add_Count" = "Restore (%lu)";
+"Removed_Sources_Forget" = "Forget";
+"Removed_Sources_Add_Failed" = "The picked sources could not be added.";
+"Select_All" = "Select All";
+
+/* Backup and restore */
+"Backup_Restore" = "Backup & Restore";
+"Backup_Risk_Title" = "Backup & Restore Risks";
+"Backup_Risk_Message" = "Backups may be incomplete. Restoring packages, configuration or sources may overwrite existing data, cause conflicts or make your jailbreak environment unstable. Compatibility across devices and jailbreak environments is not guaranteed. Keep a separate copy of important data and check compatibility before restoring. By agreeing, you acknowledge these risks and choose to continue.";
+"Backup_Risk_Disagree" = "Disagree";
+"Backup_Risk_Agree" = "Agree";
+"Backup_All_Packages" = "Back Up All Packages";
+"Backup_Select_Packages" = "Back Up Selected Packages";
+"Backup_Configuration" = "Backup Configuration";
+"Restore_All_Packages" = "Restore Packages";
+"Restore_Configuration" = "Restore Configuration";
+"Backup_Sources" = "Back Up Sources";
+"Restore_Sources" = "Restore Sources";
+"Backup_Select_All" = "Select All";
+"Backup_Deselect_All" = "Deselect All";
+"Backup_Start" = "Back Up";
+"Backup_Starting" = "Preparing…";
+"Backup_Time_Left" = "%d s left";
+"Backup_Result" = "Backup finished: %d succeeded, %d failed.";
+"Backup_Result_More" = "…and %lu more";
+"Restore_Result" = "%d package(s) added to the install queue, %d skipped.";
+"Restore_Confirm_Button" = "Restore";
+"Restore_Confirm_Packages" = "The packages in this backup are added to the install queue and installed; an installed package of the same name is replaced. Continue?";
+"Restore_Confirm_Configuration" = "This backup replaces the tweak configuration under /var/mobile/Library. The current settings are lost. Continue?";
+"Restore_Confirm_Sources" = "This backup replaces every source list and key under etc/apt. The current sources are lost. Continue?";
+"Backup_Sources_Done" = "Sources backed up.";
+"Restore_Sources_Done" = "Sources restored. Refresh the sources for them to load.";
+"Backup_View" = "View Backups";
+"Backup_View_No_Filza" = "Filza is not installed. The backups are in /var/mobile/Documents.";
+"Backup_Clear" = "Clear Backups";
+"Backup_Delete_Action" = "Delete";
+"Backup_Delete_Packages" = "Package Backup";
+"Backup_Delete_Configuration" = "Configuration Backup";
+"Backup_Delete_Sources" = "Source Backup";
+"Backup_Delete_Title" = "Permanently Delete Backups?";
+"Backup_Delete_Message" = "The %d selected backups and all files they contain will be permanently deleted. This cannot be undone, and deleted backups cannot be recovered. Installed packages and current settings will not be affected.";
+"Backup_Delete_Failed" = "Some backups could not be deleted. They remain selected in the list so you can try again.";
+"Clear_Packages" = "Clear Package Backups";
+"Clear_Configuration" = "Clear Configuration Backups";
+"Clear_Sources" = "Clear Source Backups";
+"Clear_All" = "Clear Everything";
+"Clear_Confirm_Button" = "Clear";
+"Clear_Confirm_Message" = "%d backup folder(s) will be deleted for good. Continue?";
+"Clear_Done" = "%d backup folder(s) cleared.";
+"Clear_None" = "There is no backup to clear.";
+"Clear_Select_Backups" = "Select the backups to clear";
+"Clear_Selected_Count" = "Clear (%d)";
+"Backup_Configuration_Done" = "Configuration backed up.";
+"Backup_Configuration_Empty" = "There are no configuration items to back up.";
+"Backup_Configuration_Items_Changed" = "Some selected configuration items no longer exist. Reopen Configuration Backup to reload the list.";
+"Backup_Configuration_Ready" = "Remove any folders or files you want to skip, then start one task or all tasks.";
+"Backup_Task_Switch_Busy" = "The current task is being prepared or is running, or an install completion action is still pending. Open Task List to continue.";
+"Restore_Configuration_Done" = "Configuration restored. Log out of the device for it to take effect.";
+"Backup_No_Backup" = "No backup was found.";
+"Backup_Choose_Folder" = "Choose a backup";
+"Backup_No_Packages" = "There is no third-party package to back up.";
+"Backup_Nothing_To_Restore" = "This backup holds nothing to restore.";
+"Restore_Isolation_Busy" = "Finish or clear the current queue before restoring packages.";
+"Restore_Isolation_Unsupported" = "Skipped: dependency cycle, unsupported relationship, conflict, protected package, or installed version change cannot be restored safely.";
+"Backup_Task_Queued" = "Queued, waiting to start";
+"Backup_Task_Select" = "Select task";
+"Backup_Task_Deselect" = "Deselect task";
+"Backup_Task_Completion_Title" = "%@ completed";
+"Backup_Task_Completion_Counts" = "%ld succeeded, %ld failed";
+"Restore_Isolation_Summary" = "Restore summary";
+"Restore_Isolation_Targets_Succeeded" = "Requested packages restored (%ld):";
+"Restore_Isolation_Targets_Failed" = "Requested packages failed (%ld):";
+"Restore_Isolation_Dependencies_Succeeded" = "Dependencies installed and retained (%ld):";
+"Restore_Isolation_Dependencies_Failed" = "Dependencies failed or skipped (%ld):";
+"Restore_Isolation_Dependency" = "Skipped: required dependencies are not fully installed:";
+"Restore_Isolation_Unavailable" = "Restore failed: package archive is unavailable or its metadata does not match.";
+"Restore_Isolation_Installing" = "Restoring package";
+"Restore_Isolation_Failed" = "Installation failed. See the log for details.";
+"Restore_Isolation_Global" = "Restore stopped because of a system-level or unclassified dpkg error. Successfully installed packages were retained.";
+"Restore_Isolation_Cancelling" = "Cancelling after the current package finishes…";
+"Restore_Isolation_Cancelled" = "Restore cancelled. Successfully installed packages and dependencies were retained.";
+"Backup_Cancelled" = "Cancelled; what was already packaged has been removed.";
+"Backup_Unavailable" = "Backup is not available in this build.";
+"Backup_No_File_List" = "The package's file list could not be read.";
+"Backup_No_Files" = "There is no file to put in the package.";
+
+"Copy" = "Copy";
+"Retry" = "Retry";
+"Add_Theme" = "Add Theme";
+"Theme_Name_Required" = "Please set a name.";
+"Theme_Name_Taken_Title" = "Cannot use name";
+"Theme_Name_Taken_Body" = "The name \"%@\" is already being used";
+"Not_Supported" = "Not Supported";
+"Alternate_Icons_Mac_Unsupported" = "Alternate Icons are currently not supported in macOS";
+"Form_Submit_Error" = "An error occurred while submitting the form.";
+
+"Log_Error" = "Error";
+"Log_Warning" = "Warning";
+"Source_Parse_Release_From" = "Could not parse release file from %@";
+"Source_Parse_Release_Error" = "Could not parse release file: %@";
+"Source_No_Architectures" = "Didn't find any architectures in %@ : %@";
+"Source_No_Usable_Architectures" = "Didn't find availabile architectures in %@ : %@";
+"Source_Parse_Release" = "Could not parse release file.";
+"Source_Status" = "%@ returned status %d. %@";
+"Source_No_Release" = "Could not find release file for %@";
+"Source_No_Preferred_Arch" = "Could not find preferredArch for %@";
+"Source_Invalid_Signature" = "Invalid GPG signature at %@";
+"Source_No_Signature" = "%@ had no valid GPG signature";
+"Source_No_Packages" = "Could not find packages file for %@";
+"Source_Bad_Hash" = "Hash for %@ from %@ is invalid!";
+"Source_Decompress_Failed" = "Could not decompress packages from %@ (%@): %@";
+
+"Auto_Save_Packages_Checking" = "Checking saved packages…";
+"Auto_Save_Packages_Using_Local" = "Using saved package";
+"Auto_Save_Packages_Exists" = "Already saved, skipping: %@";
+"Auto_Save_Packages_Saving" = "Saving package: %@";
+"Auto_Save_Packages" = "Auto-Save Packages";
+"Auto_Save_Packages_Failed" = "Could not save a package to /var/mobile/Downloads/. Installation will continue.";
+"Log_Running_Dpkg" = "Running dpkg";
+"Log_Read_Lists" = "Reading package lists...";
+"Log_Build_Tree" = "Building dependency tree...";
+"Log_Read_State" = "Reading state information...";
+"Log_Auto_Installed" = "The following packages were automatically installed and are no longer required:";
+"Log_Auto_Installed_One" = "The following package was automatically installed and is no longer required:";
+"Log_Autoremove_Hint" = "Use 'apt autoremove' to remove them.";
+"Log_Autoremove_Hint_One" = "Use 'apt autoremove' to remove it.";
+"Log_Will_Install" = "The following NEW packages will be installed:";
+"Log_Will_Upgrade" = "The following packages will be upgraded:";
+"Log_Will_Downgrade" = "The following packages will be DOWNGRADED:";
+"Log_Will_Remove" = "The following packages will be REMOVED:";
+"Log_Summary" = "$1 upgraded, $2 newly installed, $3 to remove and $4 not upgraded.";
+"Log_Disk_Used" = "After this operation, $1 of additional disk space will be used.";
+"Log_Disk_Freed" = "After this operation, $1 disk space will be freed.";
+"Log_Need_Get" = "Need to get $1.";
+"Log_Need_Get_Archives" = "Need to get $1 of archives.";
+"Log_Fetched" = "Fetched $1 in $2 ($3)";
+"Log_Continue" = "Do you want to continue? [Y/n]";
+"Log_Hit" = "Hit:$1 $2";
+"Log_Get" = "Get:$1 $2";
+"Log_Ign" = "Ign:$1 $2";
+"Log_Err" = "Err:$1 $2";
+"Log_Index_Failed" = "Some index files failed to download. They have been ignored, or old ones used instead.";
+"Log_Calculating_Upgrade" = "Calculating upgrade...";
+"Log_All_Up_To_Date" = "All packages are up to date.";
+"Log_Upgradable_One" = "$1 package can be upgraded. Run 'apt list --upgradable' to see it.";
+"Log_Upgradable" = "$1 packages can be upgraded. Run 'apt list --upgradable' to see them.";
+"Log_Not_Installed_Removed_Did" = "Package '$1' is not installed, so not removed. Did you mean '$2'?";
+"Log_Not_Installed_Removed" = "Package '$1' is not installed, so not removed";
+"Log_Note_Select_Instead" = "Note, selecting '$1' instead of '$2'";
+"Log_Note_Select_Glob" = "Note, selecting '$1' for glob '$2'";
+"Log_Note_Select_Regex" = "Note, selecting '$1' for regex '$2'";
+"Log_Note_Select_Task" = "Note, selecting '$1' for task '$2'";
+"Log_Selected_Version" = "Selected version '$1' ($2) for '$3'";
+"Log_Selected_Version_Because" = "Selected version '$1' ($2) for '$3' because of '$4'";
+"Log_Skipping_Installed" = "Skipping $1, it is already installed and upgrade is not set.";
+"Log_Signatures_Unverified" = "The following signatures couldn't be verified because the public key is not available:";
+"Log_Signatures_Invalid" = "The following signatures were invalid:";
+"Log_Virtual_Provided" = "Package $1 is a virtual package provided by:";
+"Log_Virtual_Cannot_Remove" = "Virtual packages like '$1' can't be removed";
+"Log_File_Changed" = "Your '$1' file changed, please run 'apt-get update'.";
+"Log_Already_Newest" = "$1 is already the newest version ($2).";
+"Log_Abort" = "Abort.";
+"Log_Subprocess_Error" = "E: Sub-process $1 returned an error code ($2)";
+"Log_Unable_Locate_Package" = "E: Unable to locate package $1";
+"Log_Held_Broken" = "E: Unable to correct problems, you have held broken packages.";
+"Log_Unsandboxed_Download" = "W: Download is performed unsandboxed as root as file '$1' couldn't be accessed by user '$2'.";
+"Log_Dpkg_Select" = "Selecting previously unselected package $1.";
+"Log_Dpkg_Database" = "(Reading database ... $1 files and directories currently installed.)";
+"Log_Dpkg_Prepare" = "Preparing to unpack .../$1 ...";
+"Log_Dpkg_Prepare_Plain" = "Preparing to unpack $1 ...";
+"Log_Dpkg_Replacing_Files" = "Replacing files in old package $1 ($2) ...";
+"Log_Dpkg_Replaced_By" = "Replaced by files in installed package $1 ($2) ...";
+"Log_Dpkg_New_Config" = "Installing new version of config file $1 ...";
+"Log_Dpkg_Unpack_Over" = "Unpacking $1 ($2) over ($3) ...";
+"Log_Dpkg_Unpack" = "Unpacking $1 ($2) ...";
+"Log_Dpkg_Setup" = "Setting up $1 ($2) ...";
+"Log_Dpkg_Remove" = "Removing $1 ($2) ...";
+"Log_Dpkg_Purge" = "Purging configuration files for $1 ($2) ...";
+"Log_Dpkg_Triggers" = "Processing triggers for $1 ($2) ...";
+"Log_Dpkg_Remove_Allow_Install" = "Removing $1 ($2), to allow installation of $3 ($4) ...";
+"Log_Dpkg_Remove_Allow_Config" = "Removing $1 ($2), to allow configuration of $3 ($4) ...";
+"Log_Dpkg_Deconfig_Install" = "De-configuring $1 ($2), to allow installation of $3 ($4) ...";
+"Log_Dpkg_Deconfig_Config" = "De-configuring $1 ($2), to allow configuration of $3 ($4) ...";
+"Log_Dpkg_Deconfig_Remove" = "De-configuring $1 ($2), to allow removal of $3 ($4) ...";
+"Log_Dpkg_Obsolete_Conffile" = "Removing obsolete conffile $1 ...";
+"Log_Dpkg_Warning" = "dpkg: warning: ";
+"Log_Dpkg_Dir_Not_Empty" = "dpkg: warning: while removing $1, directory '$2' not empty so not removed";
+"Log_Dpkg_Dir_Mount" = "dpkg: warning: while removing $1, unable to remove directory '$2': $3 - directory may be a mount point?";
+"Log_Dpkg_Old_Dir_Not_Empty" = "dpkg: warning: unable to delete old directory '$1': Directory not empty";
+"Log_Dpkg_Old_Dir_Failed" = "dpkg: warning: unable to delete old directory '$1': $2";
+"Log_Dpkg_Missing_Files_List" = "dpkg: warning: files list file for package '$1' missing; assuming package has no files currently installed";
+"Log_Dpkg_Obsolete_Conffile_Modified" = "Obsolete conffile '$1' has been modified by you.";
+"Log_Dpkg_Halted" = "Processing was halted because there were too many errors.";
+"Log_Dpkg_Script_OldPreRm" = "installed $1 package old pre-removal script subprocess returned error exit status $2";
+"Log_Dpkg_Script_OldPostRm" = "installed $1 package old post-removal script subprocess returned error exit status $2";
+"Log_Dpkg_Script_PreInst" = "installed $1 package pre-installation script subprocess returned error exit status $2";
+"Log_Dpkg_Script_PostInst" = "installed $1 package post-installation script subprocess returned error exit status $2";
+"Log_Dpkg_Script_PreRm" = "installed $1 package pre-removal script subprocess returned error exit status $2";
+"Log_Dpkg_Script_PostRm" = "installed $1 package post-removal script subprocess returned error exit status $2";
+"Log_Dpkg_Subprocess_Failed" = "$1 subprocess returned error exit status $2";
+"Log_Dpkg_Subprocess_Signal" = "$1 subprocess was killed by signal ($2)$3";
+"Log_Dpkg_Subprocess_Interrupted" = "$1 subprocess was interrupted";
+"Log_Dpkg_Error" = "dpkg: error processing package $1 (--$2):";
+"Log_Dpkg_Error_Archive" = "dpkg: error processing archive $1 (--$2):";
+"Log_Dpkg_Fatal" = "dpkg: unrecoverable fatal error, aborting:";
+"Log_Dpkg_Dep_Config" = "dpkg: dependency problems prevent configuration of $1:";
+"Log_Dpkg_Dep_Unconfigured" = " dependency problems - leaving unconfigured";
+"Log_Dpkg_Errors" = "Errors were encountered while processing:";
+"Log_Depends_However" = " $1 depends on $2; however:";
+"Log_Not_Installed" = "  Package $1 is not installed.";
+"Log_Not_Configured" = "  Package $1 is not configured yet.";
+"Log_E" = "E: ";
+"Log_W" = "W: ";
+"Log_Error_Prefix" = "Error: ";
+
+"Reset" = "Reset";
+"Log_Dpkg_Downgrade" = "dpkg: warning: downgrading $1 from $2 to $3";
+"Log_Summary_Downgrade" = "$1 upgraded, $2 newly installed, $3 downgraded, $4 to remove and $5 not upgraded.";
+"Log_Unmet_Deps" = "The following packages have unmet dependencies:";
+"Log_Not_Going_To_Install" = " but it is not going to be installed";
+"Log_Not_Installable" = " but it is not installable";
+"Log_Unauthenticated" = "WARNING: The following packages cannot be authenticated!";
+"Log_Install_Unverified" = "Install these packages without verification? [y/N]";
+"Log_Fix_Broken_Hint" = "You might want to run 'apt --fix-broken install' to correct these.";
+"Log_Dpkg_Prepare_Configure" = "Preparing to configure $1 ($2) ...";
+"Log_Dpkg_Configuring" = "Configuring $1 ($2) ...";
+"Log_Dpkg_Error_Prefix" = "dpkg: error: ";
+
+"Copy_All" = "Copy All";
+"Copied" = "Copied";
+"Backup_Select_Count" = "%lu packages";
+
+"Backup_Count_Packages" = "%lu packages";
+"Backup_Count_Sources" = "%lu sources";
+
+"Version_Current_Local" = "Current version: installed locally";
+
+// Sileo Enhance (merged Sileo_Zh / SileoWarningBlockX / dpkg-fill / ArchIndicator)
+"Enhance_Section" = "Sileo Enhance";
+"Enhance_Master" = "Enable Enhancements";
+"Enhance_Log_Chinese" = "Localize Install Log";
+"Enhance_Hide_Arch_Warning" = "Hide Architecture Warnings";
+"Enhance_Dpkg_Fix" = "Repair dpkg Fields Automatically";
+"Enhance_Dpkg_Fix_Now" = "Repair dpkg Status Now";
+"Enhance_Dpkg_Fix_Now_Detail" = "Fill missing Maintainer / Description";
+"Enhance_Arch_Indicator" = "Architecture Color Bar";
+
+// Sileo source refresh failure wording
+"Source_Error_Server" = "The server or proxy responded with HTTP %d. This is not a certificate problem; try again later or switch networks.";
+"Source_Error_Server_Busy" = "The server is busy or rate-limiting the request; try again in a moment.";
+"Source_Error_TLS" = "TLS certificate check failed, a proxy may be swapping the certificate. Check your proxy settings.";
+"Source_Error_Network" = "Network unreachable or timing out. Check your connection, DNS or proxy.";
+"Source_Using_Cached_Index" = "Network unreachable, keeping the last cached index for %@";

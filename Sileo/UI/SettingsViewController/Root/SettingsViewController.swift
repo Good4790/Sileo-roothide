@@ -1,0 +1,522 @@
+//
+//  SettingsViewController.swift
+//  Sileo
+//
+//  Created by Skitty on 1/26/20.
+//  Copyright © 2022 Sileo Team. All rights reserved.
+//
+
+import Alderis
+import UIKit
+import Evander
+
+class SettingsViewController: BaseSettingsViewController, ThemeSelected {
+    private var authenticatedProviders: [PaymentProvider] = Array()
+    private var unauthenticatedProviders: [PaymentProvider] = Array()
+    private var hasLoadedOnce: Bool = false
+    private var observer: Any?
+    public var themeExpanded = false
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+    }
+    
+    override init(style: UITableView.Style) {
+        super.init(style: style)
+    }
+    
+    deinit {
+        guard let obs = observer else { return }
+        NotificationCenter.default.removeObserver(obs)
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        authenticatedProviders = Array()
+        unauthenticatedProviders = Array()
+        self.loadProviders()
+        
+        self.title = "Sileo"
+        
+        headerView = SettingsIconHeaderView()
+        
+        observer = NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: PaymentProvider.listUpdateNotificationName),
+                                                          object: nil,
+                                                          queue: OperationQueue.main) { _ in
+            self.loadProviders()
+        }
+        
+        weak var weakSelf = self
+        NotificationCenter.default.addObserver(weakSelf as Any,
+                                               selector: #selector(updateSileoColors),
+                                               name: SileoThemeManager.sileoChangedThemeNotification,
+                                               object: nil)
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        tableView.reloadData()
+        NSLog("SileoLog: SettingsViewController viewWillAppear")
+    }
+    
+    override func updateSileoColors() {
+        super.updateSileoColors()
+        tableView.reloadData()
+    }
+
+    func loadProviders() {
+        PaymentManager.shared.getAllPaymentProviders { providers in
+            self.hasLoadedOnce = true
+            
+            self.authenticatedProviders = Array()
+            self.unauthenticatedProviders = Array()
+
+            for provider in providers {
+                if provider.isAuthenticated {
+                    self.authenticatedProviders.append(provider)
+                } else {
+                    self.unauthenticatedProviders.append(provider)
+                }
+            }
+            
+            DispatchQueue.main.async {
+                self.tableView.reloadSections(IndexSet(integersIn: 0...0), with: UITableView.RowAnimation.automatic)
+            }
+        }
+    }
+}
+
+extension SettingsViewController { // UITableViewDataSource
+    override func numberOfSections(in tableView: UITableView) -> Int {
+        5
+    }
+    
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        switch section {
+        case 0: // Payment Providers section
+            return authenticatedProviders.count + unauthenticatedProviders.count + (hasLoadedOnce ? 0 : 1)
+        case 1: // Themes
+            return 5
+        case 2:
+            return DepictionTranslation.supportedPlatform ? 14 : 13
+        case 3: // About section
+            return 5
+        case 4: // Sileo Enhance（合并进来的四个补丁）
+            return 6
+        default:
+            return 0
+        }
+    }
+    
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        switch indexPath.section {
+        case 0: // Payment Providers section
+            if indexPath.row < authenticatedProviders.count {
+                // Authenticated Provider
+                let style = UITableViewCell.CellStyle.subtitle
+                let id = "PaymentProviderCellIdentifier"
+                let cellClass = PaymentProviderTableViewCell.self
+                let cell = self.reusableCell(withStyle: style, reuseIdentifier: id, cellClass: cellClass) as? PaymentProviderTableViewCell
+                cell?.isAuthenticated = true
+                cell?.provider = authenticatedProviders[indexPath.row]
+                return cell ?? UITableViewCell()
+            } else if indexPath.row - authenticatedProviders.count < unauthenticatedProviders.count {
+                // Unauthenticated Provider
+                let style = UITableViewCell.CellStyle.subtitle
+                let id = "PaymentProviderCellIdentifier"
+                let cellClass = PaymentProviderTableViewCell.self
+                let cell = self.reusableCell(withStyle: style, reuseIdentifier: id, cellClass: cellClass) as? PaymentProviderTableViewCell
+                cell?.provider = unauthenticatedProviders[indexPath.row - authenticatedProviders.count]
+                return cell ?? UITableViewCell()
+            } else if !hasLoadedOnce && (indexPath.row - authenticatedProviders.count - unauthenticatedProviders.count) == 0 {
+                let style = UITableViewCell.CellStyle.subtitle
+                let id = "LoadingCellIdentifier"
+                let cellClass = SettingsLoadingTableViewCell.self
+                let cell = self.reusableCell(withStyle: style, reuseIdentifier: id, cellClass: cellClass) as! SettingsLoadingTableViewCell
+                cell.startAnimating()
+                return cell
+            }
+            return UITableViewCell()
+        case 1: // Translation Credit Section OR Settings section
+            switch indexPath.row {
+            case 0:
+                let cell = ThemePickerCell(style: .default, reuseIdentifier: "SettingsCellIdentifier")
+                cell.values = SileoThemeManager.shared.themeList.map({ $0.name })
+                cell.pickerView.selectRow(cell.values.firstIndex(of: SileoThemeManager.shared.currentTheme.name) ?? 0, inComponent: 0, animated: false)
+                cell.callback = self
+                cell.title.text = String(localizationKey: "Theme")
+                cell.subtitle.text = String(localizationKey: cell.values[cell.pickerView.selectedRow(inComponent: 0)])
+                cell.backgroundColor = .clear
+                cell.title.textColor = .tintColor
+                cell.subtitle.textColor = .tintColor
+                cell.pickerView.textColor = .sileoLabel
+                return cell
+            case 1:
+                let cell = SettingsColorTableViewCell()
+                cell.textLabel?.text = String(localizationKey: "Tint_Color")
+                return cell
+            case 2:
+                let cell = self.reusableCell(withStyle: .default, reuseIdentifier: "ResetTintCellIdentifier")
+                cell.textLabel?.text = String(localizationKey: "Reset_Tint_Color")
+                return cell
+            case 3:
+                let cell = self.reusableCell(withStyle: .default, reuseIdentifier: "AltIconCell")
+                cell.textLabel?.text = String(localizationKey: "Alternate_Icon_Title")
+                cell.accessoryType = .disclosureIndicator
+                return cell
+            case 4:
+                let cell = self.reusableCell(withStyle: .default, reuseIdentifier: "CreateTheme")
+                cell.textLabel?.text = String(localizationKey: "Manage_Themes")
+                cell.accessoryType = .disclosureIndicator
+                return cell
+            default:
+                fatalError("You done goofed")
+            }
+        case 2:
+            let cell = SettingsSwitchTableViewCell()
+            switch indexPath.row {
+            case 0:
+                cell.amyPogLabel.text = String(localizationKey: "Swipe_Actions")
+                cell.fallback = true
+                cell.defaultKey = "SwipeActions"
+            case 1:
+                cell.amyPogLabel.text = String(localizationKey: "Show_Provisional")
+                cell.fallback = true
+                cell.defaultKey = "ShowProvisional"
+            case 2:
+                cell.amyPogLabel.text = String(localizationKey: "iCloud_Profile")
+                cell.fallback = true
+                cell.defaultKey = "iCloudProfile"
+            case 3:
+                cell.amyPogLabel.text = String(localizationKey: "Show_Ignored_Updates")
+                cell.fallback = true
+                cell.defaultKey = "ShowIgnoredUpdates"
+            case 4:
+                cell.amyPogLabel.text = String(localizationKey: "Auto_Refresh_Sources")
+                cell.fallback = true
+                cell.defaultKey = "AutoRefreshSources"
+            case 5:
+                cell.amyPogLabel.text = String(localizationKey: "Show_Search_History")
+                cell.defaultKey = "ShowSearchHistory"
+                cell.fallback = true
+            case 6:
+                cell.amyPogLabel.text = String(localizationKey: "Auto_Show_Queue")
+                cell.fallback = true
+                cell.defaultKey = "UpgradeAllAutoQueue"
+            case 7:
+                cell.amyPogLabel.text = String(localizationKey: "Always_Show_Install_Log")
+                cell.defaultKey = "AlwaysShowLog"
+            case 8:
+                cell.amyPogLabel.text = String(localizationKey: "Auto_Confirm_Upgrade_All_Shortcut")
+                cell.defaultKey = "AutoConfirmUpgradeAllShortcut"
+            case 9:
+                cell.amyPogLabel.text = String(localizationKey: "Developer_Mode")
+                cell.fallback = false
+                cell.defaultKey = "DeveloperMode"
+                cell.viewControllerForPresentation = self
+            case 10:
+                cell.amyPogLabel.text = String(localizationKey: "Compatibility_Mode_Update")
+                cell.fallback = true
+                cell.defaultKey = "CompatibilityMode"
+            case 11:
+                cell.amyPogLabel.text = String(localizationKey: "Floating_Tab_Bar")
+                cell.fallback = false
+                cell.defaultKey = "FloatingTabBar"
+            case 12:
+                cell.amyPogLabel.text = String(localizationKey: "Auto_Save_Packages")
+                cell.fallback = false
+                cell.defaultKey = "AutoSavePackages"
+            case 13:
+                cell.amyPogLabel.text = String(localizationKey: "Auto_Translate_Depictions")
+                cell.defaultKey = DepictionTranslation.settingKey
+                cell.onChange = { [weak self, weak cell] enabled in
+                    guard let self = self, let cell = cell else { return }
+                    self.changeAutomaticTranslation(enabled, cell: cell)
+                }
+            default:
+                fatalError("You done goofed")
+            }
+            cell.sync()
+            return cell
+        case 3: // About section
+            switch indexPath.row {
+            case 0:
+                let cell = self.reusableCell(withStyle: .value1, reuseIdentifier: "CacheSizeIdenitifer")
+                cell.textLabel?.text = String(localizationKey: "Cache_Size")
+                cell.detailTextLabel?.text = FileManager.default.sizeString(EvanderNetworking._cacheDirectory)
+                return cell
+            case 1:
+                let cell: UITableViewCell = self.reusableCell(withStyle: UITableViewCell.CellStyle.default, reuseIdentifier: "LicenseCellIdentifier")
+                cell.textLabel?.text = String(localizationKey: "Sileo_Team")
+                cell.accessoryType = UITableViewCell.AccessoryType.disclosureIndicator
+                return cell
+            case 2:
+                let cell: UITableViewCell = self.reusableCell(withStyle: UITableViewCell.CellStyle.default, reuseIdentifier: "LicenseCellIdentifier")
+                cell.textLabel?.text = String(localizationKey: "Licenses_Page_Title")
+                cell.accessoryType = UITableViewCell.AccessoryType.disclosureIndicator
+                return cell
+            case 3:
+                let cell: UITableViewCell = self.reusableCell(withStyle: UITableViewCell.CellStyle.default, reuseIdentifier: "LicenseCellIdentifier")
+                cell.textLabel?.text = String(localizationKey: "Language")
+                cell.accessoryType = UITableViewCell.AccessoryType.disclosureIndicator
+                return cell
+            case 4:
+                let cell = self.reusableCell(withStyle: .default, reuseIdentifier: "LicenseCellIdentifier")
+                cell.textLabel?.text = String(localizationKey: "Canister_Policy")
+                cell.accessoryType = .disclosureIndicator
+                return cell
+            default:
+                fatalError("You done goofed")
+            }
+        case 4: // Sileo Enhance
+            switch indexPath.row {
+            case 0:
+                let cell = self.enhanceSwitchCell(key: SileoEnhance.masterKey,
+                                                  titleKey: "Enhance_Master",
+                                                  fallback: true)
+                cell.control.isEnabled = true
+                return cell
+            case 1:
+                return self.enhanceSwitchCell(key: SileoEnhance.logChineseKey,
+                                              titleKey: "Enhance_Log_Chinese",
+                                              fallback: true)
+            case 2:
+                return self.enhanceSwitchCell(key: SileoEnhance.hideArchWarningKey,
+                                              titleKey: "Enhance_Hide_Arch_Warning",
+                                              fallback: true)
+            case 3:
+                return self.enhanceSwitchCell(key: SileoEnhance.dpkgFixKey,
+                                              titleKey: "Enhance_Dpkg_Fix",
+                                              fallback: true)
+            case 4:
+                let cell = self.reusableCell(withStyle: .value1, reuseIdentifier: "EnhanceDpkgFixNowCell")
+                cell.textLabel?.text = String(localizationKey: "Enhance_Dpkg_Fix_Now")
+                cell.detailTextLabel?.text = String(localizationKey: "Enhance_Dpkg_Fix_Now_Detail")
+                cell.textLabel?.textColor = SileoEnhance.masterEnabled ? .tintColor : .secondaryLabel
+                cell.selectionStyle = SileoEnhance.masterEnabled ? .default : .none
+                return cell
+            case 5:
+                return self.enhanceSwitchCell(key: SileoEnhance.archIndicatorKey,
+                                              titleKey: "Enhance_Arch_Indicator",
+                                              fallback: true)
+            default:
+                fatalError("You done goofed")
+            }
+        default:
+            return UITableViewCell()
+        }
+    }
+
+    /// 带总开关联动的开关单元格：总开关关掉时子开关变灰不可点。
+    private func enhanceSwitchCell(key: String, titleKey: String, fallback: Bool) -> SettingsSwitchTableViewCell {
+        let cell = SettingsSwitchTableViewCell()
+        cell.amyPogLabel.text = String(localizationKey: titleKey)
+        cell.fallback = fallback
+        cell.defaultKey = key
+        cell.control.isEnabled = SileoEnhance.masterEnabled || key == SileoEnhance.masterKey
+        cell.onChange = { [weak self] value in
+            SileoEnhance.write(value, forKey: key)
+            SileoEnhance.broadcastChange()
+            if key == SileoEnhance.archIndicatorKey {
+                NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
+                NotificationCenter.default.post(name: PackageListManager.stateChange, object: nil)
+            }
+            if key == SileoEnhance.masterKey {
+                self?.tableView.reloadSections(IndexSet(integer: 4), with: .none)
+            }
+        }
+        cell.sync()
+        return cell
+    }
+        
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if indexPath.row == 0 && indexPath.section == 1 {
+            themeExpanded = !themeExpanded
+            tableView.beginUpdates()
+            tableView.endUpdates()
+        }
+
+        switch indexPath.section {
+        case 0: // Payment Providers section
+            if indexPath.row < authenticatedProviders.count {
+                // Authenticated Provider
+                let provider: PaymentProvider = authenticatedProviders[indexPath.row]
+                let profileViewController: PaymentProfileViewController = PaymentProfileViewController(provider: provider)
+                self.navigationController?.pushViewController(profileViewController, animated: true)
+            } else if indexPath.row - authenticatedProviders.count < unauthenticatedProviders.count {
+                // Unauthenticated Provider
+                let provider: PaymentProvider = unauthenticatedProviders[indexPath.row - authenticatedProviders.count]
+                PaymentAuthenticator.shared.authenticate(provider: provider, window: self.view.window) { error, _ in
+                    if error != nil {
+                        let title: String = String(localizationKey: "Provider_Auth_Fail.Title", type: .error)
+                        self.present(PaymentError.alert(for: error, title: title), animated: true)
+                    }
+                }
+            }
+        case 1:
+            switch indexPath.row {
+            case 1: self.presentAlderis() // Tint color selector
+            case 2: SileoThemeManager.shared.resetTintColor() // Tint color reset
+            case 3:
+#if targetEnvironment(macCatalyst)
+                let errorVC = UIAlertController(title: String(localizationKey: "Not_Supported"), message: String(localizationKey: "Alternate_Icons_Mac_Unsupported"), preferredStyle: .alert)
+                errorVC.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .cancel, handler: { _ in errorVC.dismiss(animated: true) }))
+                self.present(errorVC, animated: true)
+#else
+                let altVC = AltIconTableViewController()
+                self.navigationController?.pushViewController(altVC, animated: true)
+#endif
+            case 4:
+                let menuSettingsVC = ThemesSectionViewController(style: .grouped)
+                menuSettingsVC.settingsSender = self
+                self.navigationController?.pushViewController(menuSettingsVC, animated: true)
+            default: break
+            }
+        case 4: // Sileo Enhance
+            if indexPath.row == 4 { self.repairDpkgStatus(force: true) }
+        case 3: // About section
+            switch indexPath.row {
+            case 0:
+                self.cacheClear()
+            case 1:
+                let teamViewController: SileoTeamViewController = SileoTeamViewController()
+                self.navigationController?.pushViewController(teamViewController, animated: true)
+            case 2:
+                let licensesViewController: LicensesTableViewController = LicensesTableViewController()
+                self.navigationController?.pushViewController(licensesViewController, animated: true)
+            case 3:
+                let languageSelection = LanguageSelectionViewController(style: .grouped)
+                self.navigationController?.pushViewController(languageSelection, animated: true)
+            case 4:
+                let vc = PrivacyViewController.viewController(privacyLink: canisterPrivacyPolicy)
+                self.present(vc, animated: true)
+            default: break
+            }
+        default:
+            break
+        }
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
+    
+    override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        switch section {
+        case 0: // Payment Providers section
+            return String(localizationKey: "Settings_Payment_Provider_Heading")
+        case 1:
+            return String(localizationKey: "Theme_Settings")
+        case 2: // Translation Credit Section OR Settings section
+            return String(localizationKey: "Settings")
+        case 3: // About section
+            return String(localizationKey: "About")
+        case 4:
+            return String(localizationKey: "Enhance_Section")
+        default:
+            return nil
+        }
+    }
+    
+    private func changeAutomaticTranslation(_ enabled: Bool, cell: SettingsSwitchTableViewCell) {
+        func setEnabled(_ value: Bool) {
+            UserDefaults.standard.set(value, forKey: DepictionTranslation.settingKey)
+            NotificationCenter.default.post(name: DepictionTranslation.changed, object: nil)
+        }
+        guard enabled else { setEnabled(false); return }
+        cell.sync()
+        let title = String(localizationKey: "Auto_Translate_Depictions")
+        let alert = UIAlertController(title: title, message: String(localizationKey: "Auto_Translate_Depictions_Explain"), preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default) { [weak self, weak cell] _ in
+            cell?.control.isEnabled = false
+            DepictionTranslation.verify { available in
+                if available { setEnabled(true) }
+                cell?.control.isEnabled = true
+                cell?.sync()
+                guard !available, let self = self, self.viewIfLoaded?.window != nil else { return }
+                let error = UIAlertController(title: title, message: String(localizationKey: "Auto_Translate_Depictions_Unavailable"), preferredStyle: .alert)
+                error.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .cancel))
+                self.present(error, animated: true)
+            }
+        })
+        present(alert, animated: true)
+    }
+
+    /// 立即修补 dpkg 状态库（dpkg-fill 的原生版本）。
+    private func repairDpkgStatus(force: Bool) {
+        guard SileoEnhance.masterEnabled, force || SileoEnhance.dpkgFixEnabled else { return }
+        DpkgFieldFixer.repair { [weak self] outcome in
+            guard let self = self, self.viewIfLoaded?.window != nil else { return }
+            let title = String(localizationKey: "Enhance_Dpkg_Fix_Now")
+            let alert = UIAlertController(title: title, message: outcome.message, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default))
+            self.present(alert, animated: true)
+        }
+    }
+
+    private func cacheClear() {
+        let alert = UIAlertController(title: String(localizationKey: "Clear_Cache"),
+                                      message: String(format: String(localizationKey: "Clear_Cache_Message"), FileManager.default.sizeString(EvanderNetworking._cacheDirectory)),
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .destructive) { _ in
+            EvanderNetworking.clearCache()
+            self.tableView.reloadData()
+        })
+        alert.addAction(UIAlertAction(title: String(localizationKey: "Cancel"), style: .cancel))
+        self.present(alert, animated: true)
+    }
+    
+    private func presentAlderis() {
+        if #available(iOS 14, *) {
+            let colorPickerViewController = UIColorPickerViewController()
+            colorPickerViewController.delegate = self
+            colorPickerViewController.supportsAlpha = false
+            colorPickerViewController.selectedColor = .tintColor
+            self.present(colorPickerViewController, animated: true)
+        } else {
+            let colorPickerViewController = ColorPickerViewController()
+            colorPickerViewController.delegate = self
+            colorPickerViewController.configuration = ColorPickerConfiguration(color: .tintColor)
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                if #available(iOS 13, *) {
+                    colorPickerViewController.popoverPresentationController?.sourceView = self.navigationController?.view
+                }
+            }
+            colorPickerViewController.modalPresentationStyle = .overFullScreen
+            self.parent?.present(colorPickerViewController, animated: true, completion: nil)
+        }
+        
+    }
+    
+    override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if indexPath.row == 0 && indexPath.section == 1 {
+            return !themeExpanded ? 44 : 160
+        }
+        
+        let auth = authenticatedProviders.count
+        let unauth = unauthenticatedProviders.count
+        if indexPath.section == 0 && (indexPath.row < auth || indexPath.row - auth < unauth) {
+            return 54
+        }
+        return super.tableView(tableView, heightForRowAt: indexPath)
+    }
+    
+    func themeSelected(_ index: Int) {
+        SileoThemeManager.shared.activate(theme: SileoThemeManager.shared.themeList[index])
+    }
+
+}
+
+extension SettingsViewController: ColorPickerDelegate {
+    func colorPicker(_ colorPicker: ColorPickerViewController, didSelect color: UIColor) {
+        SileoThemeManager.shared.setTintColor(color)
+    }
+}
+
+@available(iOS 14.0, *)
+extension SettingsViewController: UIColorPickerViewControllerDelegate {
+
+    func colorPickerViewControllerDidFinish(_ viewController: UIColorPickerViewController) {
+        SileoThemeManager.shared.setTintColor(viewController.selectedColor)
+    }
+    
+}

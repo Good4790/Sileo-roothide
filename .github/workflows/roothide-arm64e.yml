@@ -1,0 +1,48 @@
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'roothide-*'
+
+name: Build RootHide (arm64e)
+
+jobs:
+  arm64e:
+    name: Sileo iphoneos-arm64e (RootHide + ElleKit)
+    runs-on: macos-12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@master
+
+      - name: Setup Procursus Bootstrap (install)
+        run: |
+          wget https://apt.procurs.us/bootstraps/big_sur/bootstrap-darwin-amd64.tar.zst
+          sudo gtar --preserve-permissions -xkf ./bootstrap-darwin-amd64.tar.zst -C /
+          echo '/opt/procursus/sbin:/opt/procursus/bin' >> $GITHUB_PATH
+          PATH=/opt/procursus/sbin:/opt/procursus/bin:$PATH sudo /opt/procursus/bin/apt update
+        continue-on-error: true
+
+      - name: Install ldid / dpkg / zstd
+        run: |
+          sudo /opt/procursus/bin/apt install -y --allow-downgrades \
+            -oDpkg::Options::=--force-confdef -oDpkg::Options::=--force-confnew \
+            zstd apt-utils ldid xz-utils bzip2 lz4
+
+      - name: Add Procursus to PATH
+        run: echo '/opt/procursus/sbin:/opt/procursus/bin' >> $GITHUB_PATH
+
+      - name: Select Xcode 14.2
+        run: sudo xcode-select --switch /Applications/Xcode_14.2.app
+
+      # 只出 RootHide 包：PREFIX 为空、架构 iphoneos-arm64e、依赖 ellekit
+      - name: Build Sileo (iphoneos-arm64e)
+        run: |
+          chmod +x build_roothide.sh
+          ./build_roothide.sh
+
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: sileo-roothide-arm64e
+          path: packages/*.deb
+          if-no-files-found: error

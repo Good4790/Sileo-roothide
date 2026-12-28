@@ -1,0 +1,698 @@
+/* 
+  Localizable.strings
+  Sileo
+
+  Created by AppleBetas on 2018-12-27.
+  Copyright © 2018 CoolStar. All rights reserved.
+ 
+ LOCALISATIONS
+*/
+// Common Prompts
+"Backup_Menu_Backup" = "备份";
+"Backup_Menu_Restore" = "恢复";
+"Backup_Menu_Manage" = "管理备份";
+"Backup_Task_List" = "任务列表";
+"Backup_Task_Complete_Action" = "查看安装完成操作";
+"Backup_Task_Running" = "正在按顺序执行任务…";
+"Backup_Packages" = "备份插件包";
+"Backup_Task_Search" = "搜索名称或标识符";
+"Backup_Task_Manage" = "多选";
+"Backup_Task_Clear_Selected" = "清除选中";
+"Backup_Task_Select_All" = "全选";
+"Backup_Task_Remove" = "移除任务";
+"Backup_Task_Remove_Count" = "移除所选 (%d)";
+"Backup_Task_Select_Visible" = "全选当前显示";
+"Backup_Task_Deselect_Visible" = "取消当前显示全选";
+"Backup_Task_Clear" = "清空列表";
+"Backup_Task_Clear_Message" = "仅移除列表中的全部任务（包括搜索或筛选隐藏的任务），不会删除已有备份，也不会卸载插件。已完成的操作不会撤销。";
+"Backup_Task_Empty" = "任务列表为空";
+"Backup_Task_No_Matches" = "没有匹配的任务";
+"Backup_Task_Dependency_Removed" = "无法满足依赖 %@：所需任务 %@ 已被移除。请重新进入恢复列表后保留该依赖再开始。";
+"Backup_Task_Preserved" = "已完成的备份已保留在：%@";
+"Backup_Task_Start_All" = "全部开始";
+"Backup_Task_Pause_All" = "全部暂停";
+"Backup_Task_Start" = "开始";
+"Backup_Task_Retry" = "重试";
+"Backup_Task_Pause" = "暂停";
+"Backup_Task_Pause_Requested" = "已请求暂停，将在安全节点等待；点开始继续。";
+"Backup_Task_Ready" = "已准备就绪。点击开始或全部开始，所需依赖会先执行。";
+"Backup_Task_Preparing" = "正在准备任务并检查依赖…";
+"Backup_Task_Dependency_Unavailable" = "依赖不可用：%@。现有源中没有可安全安装的兼容候选。";
+"Backup_Task_Waiting" = "等待执行";
+"Backup_Task_Not_Executed" = "未执行：操作已停止。";
+"Backup_Task_Archiving" = "正在生成插件包归档";
+"Backup_Task_Processing" = "正在处理归档";
+"Backup_Task_Downloading" = "正在下载归档";
+"Backup_Task_Cancelling" = "正在等待当前操作安全结束…";
+"Backup_Task_All" = "全部 (%d)";
+"Backup_Task_Success" = "成功 (%d)";
+"Backup_Task_Failure" = "失败 (%d)";
+"Deck_Title" = "任务中心";
+"Deck_Prepare" = "准备";
+"Task_Node_Convert" = "转换";
+"Task_Node_Mixed" = "混合执行";
+"Task_Node_Converting_Count" = "%d 个插件包正在转换";
+"Task_Node_Failure_Count" = "%d 个失败";
+"Task_Node_Active_Count" = "%d 个仍在进行";
+"Task_Node_Restore_Sequence" = "正在逐个准备并安装插件包";
+"Task_Node_Cancelled" = "已取消";
+"Task_Node_State_waiting" = "等待中";
+"Task_Node_State_running" = "进行中";
+"Task_Node_State_complete" = "已完成";
+"Task_Node_State_failed" = "失败";
+"Task_Node_State_cancelled" = "已取消";
+"Task_Operation_Install_Stage" = "安装";
+"Task_Operation_Update_Stage" = "更新";
+"Task_Operation_Reinstall_Stage" = "重新安装";
+"Task_Operation_Downgrade_Stage" = "降级";
+"Task_Operation_Remove_Stage" = "卸载";
+"Deck_Download" = "下载";
+"Deck_Execute" = "执行";
+"Deck_Executing" = "正在执行更改";
+"Deck_Waiting_Result" = "等待最终结果";
+"Deck_Peek_Title" = "任务速览";
+"Deck_Open" = "打开任务中心";
+"Deck_Collapse" = "继续浏览";
+"Task_Title" = "下载与安装";
+"Task_Operation_Install" = "安装 %ld 项";
+"Task_Operation_Update" = "更新 %ld 项";
+"Task_Operation_Reinstall" = "重装 %ld 项";
+"Task_Operation_Downgrade" = "降级 %ld 项";
+"Task_Operation_Remove" = "卸载 %ld 项";
+"Task_Operation_Install_Running" = "正在安装 %@";
+"Task_Operation_Update_Running" = "正在更新 %@";
+"Task_Operation_Reinstall_Running" = "正在重新安装 %@";
+"Task_Operation_Downgrade_Running" = "正在降级 %@";
+"Task_Operation_Remove_Running" = "正在卸载 %@";
+"Task_Operation_Install_Completed" = "已安装";
+"Task_Operation_Update_Completed" = "已更新";
+"Task_Operation_Reinstall_Completed" = "已重新安装";
+"Task_Operation_Downgrade_Completed" = "已降级";
+"Task_Operation_Remove_Completed" = "已卸载";
+"Task_Result_Unconfirmed" = "请查看日志确认结果";
+"Task_Title_Removal" = "卸载";
+"Task_Title_Mixed" = "下载、安装与卸载";
+"Task_Attention" = "需要处理";
+"Task_Finish_Action_Failed" = "收尾操作未完成。你可以点击完成按钮重试，或稍后再处理。";
+"Task_Install_Issue" = "任务结果需要检查";
+"Task_Completed" = "所有任务已完成";
+"Task_Check_Log" = "请查看安装日志，确认问题后再继续。";
+"Task_Finish_Hint" = "请确认结果，再选择下方的操作。";
+"Task_Installing" = "正在应用更改";
+"Task_Keep_Open" = "正在处理插件包，请耐心等待。";
+"Task_Issue_Count" = "有 %ld 项需要处理";
+"Task_Resolve_Dependencies" = "请先解决下方的依赖问题，再确认安装。";
+"Task_Download_Issue" = "下载未完成";
+"Task_Download_Failure_Summary" = "其余 %ld 项已下载，尚未开始安装";
+"Task_Download_Count" = "已下载 %ld / %ld 项";
+"Task_Ready" = "准备好下一步";
+"Task_Summary" = "安装或更新 %ld 项 · 移除 %ld 项";
+"Task_View_Log" = "查看日志";
+"Task_Retry_Failed" = "重试失败项";
+"Task_Install_Update" = "安装 / 更新";
+"Task_Downloaded" = "已下载";
+"Task_Dependency" = "依赖项";
+"Task_Step_Preparing" = "正在准备 %@";
+"Task_Step_Unpacking" = "正在解包 %@";
+"Task_Step_Configuring" = "正在配置 %@";
+"Task_Step_Removing" = "正在卸载 %@";
+"Task_Step_Triggers" = "正在处理 %@ 的触发器";
+
+"Source_Copied_To_Clipboard" = "已复制到剪切板";
+"Source_Lock" = "锁定";
+"Source_Unlock" = "解锁";
+"Package_Download_Size" = "插件包大小";
+"Package_Installed_Size" = "安装占用";
+"About" = "关于";
+"Close" = "关闭";
+"Double tap to open." = "双击以打开.";
+"Untitled_Repo" = "未命名的插件源";
+"OK" = "确定";
+"Done" = "完成";
+"Done_Editing" = "完成";
+"More_Info" = "更多信息";
+"Loading" = "载入中…";
+"Share" = "分享";
+"Delete" = "删除";
+"Cancel" = "取消";
+"Acknowledge" = "收到";
+"Remove" = "移除";
+"Sileo_Team" = "Sileo 团队";
+"Warning" = "警告";
+"Edit" = "编辑";
+"Why" = "为什么";
+"Deny" = "拒绝";
+"Accept" = "接受";
+
+// Popup messages
+"Background_App_Refresh" = "后台App刷新";
+"Background_App_Refresh_Message" = "为了获得最佳和最快的体验，建议启用后台App刷新， 您可以收到插件更新通知！";
+"Upgrade_All_Shortcut_Processing_Message" = "刷新所有插件源并更新所有插件包...";
+
+// Statuses for queued/downloading packages. Shown under their name in the queue/status popup.
+"Installing_Package_Status" = "正在安装";
+"Downloading_Package_Status" = "下载中";
+"Queued_Package_Status" = "队列";
+"Ready_Status" = "准备";
+"Removal_Queued_Package_Status" = "移除队列中";
+"Download_Starting" = "开始中…";
+"Download_Progress" = "%@ (总共 %@)"; // first %@ = amount downloaded, second %@ = total to download
+
+"Essential_Warning" = "下列插件包被列为必需的: %@\n 删除这些插件包可能会对您的设备造成不可逆的损坏，并且可能需要您进行恢复。只有当您确定您知道自己在做什么的时候才继续。";
+
+"Queue_Confirm_Button" = "确认";
+"Queue_Clear_Button" = "清除队列";
+"Queue_Cancel_Downloads" = "取消下载";
+
+"Package_Upgrade_Action" = "更新";
+"Package_Downgrade_Action" = "降级";
+"Package_Reinstall_Action" = "重新安装";
+"Package_Uninstall_Action" = "卸载";
+"Package_Modify_Action" = "操作";
+"Package_Get_Action" = "安装";
+"Package_Queue_Action" = "队列";
+"Package_Cancel_Action" = "取消";
+"Package_Paid" = "付费";
+
+"Package_Share_Action" = "分享插件包…";
+"Package_Developer_Find_Action" = "更多这位开发者的作品";
+"Package_Support_Action" = "支持";
+"Package_Hold_Enable_Action" = "屏蔽更新";
+"Package_Hold_Restore_Error" = "无法恢复 %@ 的屏蔽更新状态：%@";
+"Package_Hold_Disable_Action" = "取消屏蔽更新";
+"Package_Wishlist_Add" = "添加到愿望清单";
+"Package_Wishlist_Remove" = "从愿望清单中删除";
+"Wishlist" = "愿望清单";
+
+"No_New_Packages" = "没有新的插件包";
+"News_Check_Later" = "还没有新的插件包被列出。等数个小时后再回来，随着插件源更新，你应该会看到这里开始出现插件包。";
+
+// Headings for sections in the queue/status popup.
+"Queued_Install_Heading" = "安装";
+"Queued_Uninstall_Heading" = "移除";
+"Queued_Update_Heading" = "更新";
+"Download_Errors_Heading" = "错误";
+
+"Installed_Heading" = "已安装";
+"Updates_Heading" = "更新";
+"Upgrade_All_Button" = "全部更新";
+"Package_Search.Placeholder" = "搜索插件包";
+"Sort_Name" = "名称";
+"Sort_Date" = "日期";
+"Sort_Install_Size" = "已安装大小";
+"Sort_By" = "排序方式:";
+
+"Package_Unavailable" = "插件包不可用";
+"Package_By_Author" = "%@ 由 %@ 开发"; // first %@ = package name, second %@ = author name
+"By_Author" = "由 %@ 开发"; // %@ = author name
+"Packages_By_Author" = "%@ 的插件包"; // %@ = author name
+
+"Featured_Page" = "精选";
+"News_Page" = "更新";
+"Sources_Page" = "插件源";
+"Packages_Page" = "插件包";
+"Search_Page" = "搜索";
+"Search_History" = "最近搜索";
+"Clear_Search_History" = "清除";
+"Refreshing_Sources_Page" = "正在刷新插件源";
+"Package_Installed_Files_Page" = "已安装的文件";
+"Refresh" = "刷新";
+
+"All_Packages.Title" = "所有插件包";
+"All_Packages.Cell_Subtitle" = "查看已经添加的插件源的所有插件包";
+
+"All_Categories" = "所有分类";
+"Internal_Repo" = "内部插件源";
+"External_Repo" = "外部插件源";
+"Ignored Updates" = "屏蔽的更新";
+
+"Repos" = "插件源";
+"Repo" = "插件源";
+
+"Add_Source.Title" = "添加插件源";
+"Add_Source.Body" = "新增插件源地址";
+"Add_Source.Button.Add" = "添加插件源";
+"Import_Sources_File" = "批量导入越狱源";
+"Import_Sources_Empty" = "所选内容中没有可识别的插件源。";
+"Search_Sources" = "搜索插件源";
+"Search_Sources.Placeholder" = "搜索源名称或网址";
+"Search_Sources.None" = "还没有添加任何插件源。";
+"Import_Irisin_Failed" = "Irisin 源文件无效或不包含有效的插件源。";
+"Add_Dist_Repo" = "添加发行版插件源";
+"Incorrect_Repo" = "%@ 似乎不是有效的插件源⁉️ 插件源可能处于离线状态，或者您输入错误。是否继续添加？";
+
+"Auto_Add_Pasteboard_Sources.Button.Manual" = "手动输入";
+
+"Untitled_Form" = "未命名的表格";
+"Form_Submitted.Default_Title" = "已提交的表格";
+"Form_Submitted.Default_Body" = "表格提交成功.";
+
+"Web_Depiction_Deprecated_Warning" = "Web 描述视图已经被弃用。请联系插件源维护者，了解有关从旧视图升级的信息。";
+
+"Package_Details_Tab" = "详情";
+"Package_Changelog_Tab" = "更新日志";
+"Package_No_Description_Available" = "没有针对这个插件包的描述。";
+"Package_Changelogs_Unavailable" = "无法查看此插件包的更新日志。";
+
+"Installed_Package_Header" = "已安装的插件包";
+"Installed_Packages" = "已安装的插件包";
+"Version" = "版本";
+"Show_Package_Contents_Button" = "显示插件包内容";
+
+"Licenses_Page_Title" = "法律资讯";
+"Alternate_Icon_Title" = "自定义图标";
+
+"Settings_Payment_Provider_Heading" = "付款服务提供商";
+"Settings_Translations_Heading" = "翻译";
+
+"Settings_Payment_Provider.Purchases_Heading" = "购买";
+"Settings_Payment_Provider.No_Purchases" = "没有购买";
+"Authenticate_To_Purchase" = "验证以完成您的购买";
+
+"Settings" = "设置";
+"Settings_Page_Title" = "设置";
+"Dark_Mode_Toggle" = "深色模式";
+"Theme" = "主题";
+"Tint_Color" = "自定义颜色";
+"Reset_Tint_Color" = "重置颜色";
+"Auto_Complete_Queue" = "自动完成队列";
+"Show_Search_History" = "显示搜索记录";
+"Auto_Confirm_Upgrade_All_Shortcut" = "触感触控全部更新自动确认";
+"Swipe_Actions" = "滑动动作";
+"Show_Provisional" = "搜索增强 （Canister）";
+"Show_Ignored_Updates" = "显示屏蔽的更新";
+"Developer_Mode" = "开发者模式";
+"Pog_Developer" = "您现在是开发者！";
+"Developer_Mode_Explain" = "开发者模式会关闭付款 API 接口的 HTTPS 请求。";
+"Auto_Refresh_Sources" = "自动刷新插件源";
+"iCloud_Profile" = "在精选显示 iCloud 头像";
+"Cache_Size" = "缓存";
+"Clear_Cache" = "清除网络缓存";
+"Clear_Cache_Message" = "您想清除网络缓存吗？这将节省 %@";
+"Language" = "语言";
+"Use_System_Language" = "使用系统语言";
+"Apply_Changes" = "应用更改";
+"Apply_Changes_Confirm" = "应用更改需要重启 Sileo";
+"Help_Translate" = "帮助翻译 Sileo";
+"Always_Show_Install_Log" = "总是显示安装详情";
+"Auto_Show_Queue" = "全部升级时显示队列";
+
+"Sileo_Light" = "Sileo浅色模式";
+"Sileo_Dark" = "Sileo深色模式";
+"Sileo_Adaptive" = "Sileo自适配";
+"System" = "跟随系统";
+"Theme_Settings" = "主题设置";
+
+"Manage_Themes" = "管理主题";
+"Create_Theme" = "创建主题";
+"Import_Themes" = "导入主题";
+"Theme_Name" = "主题名称";
+"Export_Themes" = "导出主题";
+
+"Background_Color" = "背景颜色";
+"Secondary_Background_Color" = "次要背景颜色";
+"Label_Color" = "标签颜色";
+"Highlight_Color" = "突显颜色";
+"Seperator_Color" = "分隔符颜色";
+"Header_Color" = "标题颜色";
+"Banner_Color" = "横幅颜色";
+
+
+"Cydia_Sign_In" = "登陆 Cydia Store";
+"Payment_Provider_Signed_In" = "登陆";
+"Payment_Provider_Signed_In_With_Name" = "已作为 %@ 登陆"; // %@ = user's name
+"Payment_Provider_Sign_Out" = "退出";
+"Payment_Provider_Sign_Out_Confirm.Title" = "退出 %@"; // %@ = payment provider name
+"Payment_Provider_Sign_Out_Confirm.Body" = "直到重新登陆前，您将不能下载已经购买的插件包。";
+
+"Show_Install_Details" = "显示详情";
+"Hide_Install_Details" = "隐藏详情";
+"Open_In_Filza" = "在 Filza 打开";
+"Copy_Path" = "复制目录";
+
+"After_Install_Relaunch" = "重启 Sileo";
+"After_Install_Respring" = "注销";
+"After_Install_Reboot" = "重启用户空间";
+"After_Install_Relaunch_Later" = "稍后重启 Sileo";
+"After_Install_Respring_Later" = "稍后注销";
+"After_Install_Reboot_Later" = "稍后重启用户空间";
+
+"Dangerous_Repo.Title" = "危险的插件源";
+"Dangerous_Repo.Body" = "您正在添加一个可能因为含有盗版行为，违法内容，病毒而被标记的插件源。\n\n被标记的插件源可能经常发布许多转载的插件包（包括许多免费和收费的插件包）。这些插件包可能会影响到您的隐私和设备，有时可能会影响到越狱环境。我们建议您提高谨慎以远离有害插件包。";
+"Dangerous_Repo.Continue" = "我接受风险，继续。";
+"Dangerous_Repo.Cancel" = "带我回到安全地带";
+"Dangerous_Repo.Last_Chance.Title" = "添加危险的插件源？";
+"Dangerous_Repo.Last_Chance.Body" = "危险的插件源可能会对设备/越狱环境造成破坏性的影响.我们建议您为了设备的安全而取消操作. %@"; // %@ = repo url
+"Dangerous_Repo.Last_Chance.Continue" = "继续";
+"Dangerous_Repo.Last_Chance.Cancel" = "返回";
+
+// All export-based strings
+"Export" = "导出";
+"Export_Packages" = "请问需要导出插件包列表吗？这将会复制所有插件包名称和版本到您的剪贴板。";
+"Export_Sources" = "请问需要导出您的插件源地址吗？ 这将复制所有插件源地址到您的剪贴板。";
+"Export_Yes" = "好的，导出。";
+"Export_No" = "不，取消。";
+
+// Depcitions
+"View_Depiction" = "查看介绍";
+
+"Copy_ID" = "复制 ID";
+"Canister_Policy" = "Canister 隐私政策";
+"Download_Analytics" = "下载统计";
+"Provided_Canister" = "由 Canister 提供";
+"Data_Collected" = "收集的数据将用于更新精选页面和各类推荐来源。";
+"Change_Later" = "你可以随时更改此选择。";
+"Whats_Collected" = "收集的内容";
+"Non_Identifying" = "仅收集插件包信息和不可识别身份的设备信息。";
+"Privacy_Policy" = "隐私政策";
+"Compatibility_Mode_Update" = "兼容模式更新";
+"Compat_Converting" = "正在准备…";
+"Compat_Convert_Failed" = "转换失败";
+"Compat_Not_Convertible" = "此插件包无法自动转换。\n\n请联系开发者适配 roothide。";
+"Compat_Disabled_Message" = "此插件包尚未适配 roothide。你可以联系开发者，或在设置中开启“兼容模式更新”以自动转换。";
+"Compat_Unsupported_Arch" = "不支持转换 %@ 架构的插件包。";
+"Compat_Tool_Missing" = "缺少所需工具“%@”，请先安装。";
+"Compat_Not_Updated_Message" = "此插件包尚未适配 roothide，且无法自动转换，请联系开发者。";
+"Not_Supported" = "不支持";
+"Package_Architecture" = "架构：%@";
+"Package_Choose_Version" = "选择版本";
+"Package_Select_Version" = "选择版本";
+"Package_Download_Deb" = "下载安装包";
+"Package_Advanced_Actions" = "高级";
+"Package_View_Info" = "查看插件包信息";
+"Package_Downloading" = "正在下载…";
+
+/* Featured page strings supplied by the remote feed, keyed by their English text */
+"Hot Right Now" = "当前热门";
+"What We're Using" = "我们在用";
+"Twitter" = "推特";
+"Website" = "官网";
+"Support" = "支持";
+
+/* Install flow */
+"Updating_Icon_Cache" = "正在更新图标缓存";
+"No_RootHide_Packages" = "没有适配 RootHide 的插件包";
+"Bad_Deb_Title" = "安装包无效";
+"Bad_Deb_Message" = "无法读取所提供的 deb 文件";
+"Xina_Unsupported_Title" = "不再支持 XinaA15";
+"Xina_Unsupported_Message" = "由于近期的变更，Sileo 已无法正常支持 XinaA15，因此不再支持。请移除 XinaA15 并改用 Fugu15 Max。";
+"Xina_Unsupported_Guide" = "指南";
+"Compat_Reading_Metadata" = "读取插件包元数据";
+"Compat_Metadata_Enumerate_Failed" = "无法枚举已解压的插件包";
+"Compat_Metadata_Permissions_Failed" = "无法读取 %@ 的权限或所有者信息";
+"Compat_MachO_Malformed" = "Mach-O 文件已损坏";
+"Compat_MachO_No_Room" = "Mach-O 头部没有足够空间容纳新的加载命令";
+
+/* Dependency conflict types shown in the queue */
+"Conflict_Depends" = "依赖";
+"Conflict_PreDepends" = "预依赖";
+"Conflict_Recommends" = "推荐";
+"Conflict_Conflicts" = "冲突";
+"Conflict_Replaces" = "替换";
+"Floating_Tab_Bar" = "悬浮底栏";
+"Auto_Translate_Depictions" = "自动翻译";
+"Depiction_Translation_Progress" = "正在翻译中…";
+"Depiction_Translation_Finished_System" = "系统翻译已完成";
+"Depiction_Translation_Failed_Inline" = "翻译未完成，未译内容保留原文";
+"Auto_Translate_Depictions_Explain" = "将原生插件包简介和更新日志自动翻译成简体中文。系统翻译可能会将待译正文发送到 Apple 服务器。";
+"Auto_Translate_Depictions_Unavailable" = "Sileo 无法在此设备上使用简体中文系统翻译。";
+"Depiction_Translation_Menu" = "翻译";
+"Depiction_Translation_Original" = "原文";
+"Depiction_Translation_Translated" = "译文";
+"Depiction_Translation_Compared" = "对照";
+"Depiction_Translation_Source" = "源语言";
+"Depiction_Translation_Target" = "目标语言";
+"Depiction_Translation_Detect" = "自动检测";
+"Depiction_Translation_Consent" = "要翻译当前插件包的原生简介和更新日志吗？系统翻译可能会将待译正文发送到 Apple 服务器。";
+"Depiction_Translation_No_Languages" = "没有可用语言";
+"Remove_Broken_Sources" = "移除损坏的插件源";
+"Remove_Broken_Sources.Title" = "移除损坏的插件源？";
+"Remove_Broken_Sources.Message" = "将移除无法载入的插件源。此操作不可撤销。";
+"Remove_Broken_Sources.Confirm" = "全部移除";
+"No_Broken_Sources" = "没有损坏的插件源";
+"Broken_Sources_Removed" = "已移除损坏的插件源";
+"Broken_Sources_Refreshing" = "插件源仍在载入或刷新中，请完成后再试。";
+"Batch_Import_Packages" = "批量导入插件";
+"Batch_Import_Packages_No_Deb" = "没有选择 .deb 文件。";
+"Batch_Import_Packages_Failed" = "所选插件都无法读取，已跳过 %lu 个文件。";
+"Batch_Import_Packages_Reading" = "正在读取插件…";
+"Batch_Import_Packages_Queued" = "已加入队列 %lu 个插件";
+
+/* 移除越狱源记录 */
+"Removed_Sources_Title" = "移除越狱源记录";
+"Removed_Sources_Header_Count" = "共 %lu 个已移除的越狱源，勾选后点下方按钮即可恢复。";
+"Removed_Sources_Empty" = "还没有记录。左滑移除的越狱源会保存在这里，可随时加回。";
+"Removed_Sources_Add" = "添加到越狱源";
+"Removed_Sources_Add_Count" = "恢复（%lu）";
+"Removed_Sources_Forget" = "删除记录";
+"Removed_Sources_Add_Failed" = "所选越狱源无法添加。";
+"Select_All" = "全选";
+
+/* 备份恢复 */
+"Backup_Restore" = "备份恢复";
+"Backup_Risk_Title" = "备份恢复风险提示";
+"Backup_Risk_Message" = "备份内容可能不完整。恢复插件包、配置或插件源可能覆盖现有数据、引发冲突或导致越狱环境不稳定，跨设备、跨越狱环境恢复不保证兼容。请另行保存重要数据，并在恢复前确认兼容性。点击“同意”表示你已了解上述风险并自愿继续使用。";
+"Backup_Risk_Disagree" = "不同意";
+"Backup_Risk_Agree" = "同意";
+"Backup_All_Packages" = "全部插件备份";
+"Backup_Select_Packages" = "选择插件备份";
+"Backup_Configuration" = "备份配置";
+"Restore_All_Packages" = "恢复插件包";
+"Restore_Configuration" = "恢复配置";
+"Backup_Sources" = "备份插件源";
+"Restore_Sources" = "恢复插件源";
+"Backup_Select_All" = "全选";
+"Backup_Deselect_All" = "取消全选";
+"Backup_Start" = "备份";
+"Backup_Starting" = "正在准备…";
+"Backup_Time_Left" = "预计剩余 %d 秒";
+"Backup_Result" = "备份完成：成功 %d 个，失败 %d 个。";
+"Backup_Result_More" = "…等 %lu 个";
+"Restore_Result" = "已把 %d 个插件加入安装队列，跳过 %d 个。";
+"Restore_Confirm_Button" = "恢复";
+"Restore_Confirm_Packages" = "将把该备份中的插件加入安装队列并安装，同名的已安装插件会被替换。是否继续？";
+"Restore_Confirm_Configuration" = "将用该备份覆盖 /var/mobile/Library 下的插件配置，当前设置会丢失。是否继续？";
+"Restore_Confirm_Sources" = "将用该备份覆盖 etc/apt 下的所有源列表与密钥，当前源会丢失。是否继续？";
+"Backup_Sources_Done" = "插件源备份完成。";
+"Restore_Sources_Done" = "插件源已恢复，建议刷新插件源后使用。";
+"Backup_View" = "查看备份";
+"Backup_View_No_Filza" = "未安装 Filza，备份位于 /var/mobile/Documents。";
+"Backup_Clear" = "清除备份";
+"Backup_Delete_Action" = "删除";
+"Backup_Delete_Packages" = "插件备份";
+"Backup_Delete_Configuration" = "配置备份";
+"Backup_Delete_Sources" = "越狱源备份";
+"Backup_Delete_Title" = "永久删除备份？";
+"Backup_Delete_Message" = "将永久删除选中的 %d 项备份及其全部文件。此操作无法撤销，删除后无法恢复。已安装的插件和当前设置不受影响。";
+"Backup_Delete_Failed" = "部分备份删除失败，已保留在列表中并保持选中，可再次尝试。";
+"Clear_Packages" = "清除插件备份";
+"Clear_Configuration" = "清除配置备份";
+"Clear_Sources" = "清除越狱源备份";
+"Clear_All" = "全部清除";
+"Clear_Confirm_Button" = "清除";
+"Clear_Confirm_Message" = "将永久删除 %d 个备份文件夹，无法恢复。是否继续？";
+"Clear_Done" = "已清除 %d 个备份文件夹。";
+"Clear_None" = "没有可清除的备份。";
+"Clear_Select_Backups" = "选择要清除的备份";
+"Clear_Selected_Count" = "清除 (%d)";
+"Backup_Configuration_Done" = "配置备份完成。";
+"Backup_Configuration_Empty" = "没有可备份的配置项目。";
+"Backup_Configuration_Items_Changed" = "部分选中的配置项目已不存在，请重新打开「配置备份」刷新列表。";
+"Backup_Configuration_Ready" = "移除不想备份的文件夹或文件，再点击开始或全部开始。";
+"Backup_Task_Switch_Busy" = "当前任务正在准备或执行，或还有待处理的安装完成操作。请打开「任务列表」继续。";
+"Restore_Configuration_Done" = "配置已恢复，建议注销设备后生效。";
+"Backup_No_Backup" = "没有找到备份。";
+"Backup_Choose_Folder" = "请选择备份";
+"Backup_No_Packages" = "没有可备份的第三方插件。";
+"Backup_Nothing_To_Restore" = "该备份中没有可恢复的内容。";
+"Restore_Isolation_Busy" = "请先完成或清空当前队列，再恢复插件包。";
+"Restore_Isolation_Unsupported" = "已跳过：循环依赖、无法识别的依赖约束、冲突、受保护插件包或已安装版本变更，无法安全恢复。";
+"Backup_Task_Queued" = "已加入队列，等待执行";
+"Backup_Task_Select" = "选择任务";
+"Backup_Task_Deselect" = "取消选择任务";
+"Backup_Task_Completion_Title" = "%@完成";
+"Backup_Task_Completion_Counts" = "成功 %ld 个，失败 %ld 个";
+"Restore_Isolation_Summary" = "恢复结果汇总";
+"Restore_Isolation_Targets_Succeeded" = "目标插件包成功（%ld 个）：";
+"Restore_Isolation_Targets_Failed" = "目标插件包失败（%ld 个）：";
+"Restore_Isolation_Dependencies_Succeeded" = "依赖安装成功并保留（%ld 个）：";
+"Restore_Isolation_Dependencies_Failed" = "依赖失败或跳过（%ld 个）：";
+"Restore_Isolation_Dependency" = "已跳过，所需依赖未完整安装：";
+"Restore_Isolation_Unavailable" = "恢复失败：插件包文件不可用或元数据不匹配。";
+"Restore_Isolation_Installing" = "正在恢复插件包";
+"Restore_Isolation_Failed" = "安装失败，具体原因请查看日志。";
+"Restore_Isolation_Global" = "检测到系统级故障或无法归类的 dpkg 错误，已停止恢复。已成功安装的插件包予以保留。";
+"Restore_Isolation_Cancelling" = "将在当前插件包安装结束后取消…";
+"Restore_Isolation_Cancelled" = "已取消恢复，已成功安装的插件包及依赖予以保留。";
+"Backup_Cancelled" = "已取消，已打包的文件已清除。";
+"Backup_Unavailable" = "当前构建不支持备份功能。";
+"Backup_No_File_List" = "无法读取该包的文件清单。";
+"Backup_No_Files" = "没有可打包的文件。";
+
+"Copy" = "复制";
+"Retry" = "重试";
+"Add_Theme" = "添加主题";
+"Theme_Name_Required" = "请填写名称。";
+"Theme_Name_Taken_Title" = "无法使用该名称";
+"Theme_Name_Taken_Body" = "名称“%@”已被使用";
+"Not_Supported" = "不支持";
+"Alternate_Icons_Mac_Unsupported" = "macOS 版目前不支持更换图标";
+"Form_Submit_Error" = "提交表单时发生错误。";
+
+"Log_Error" = "错误";
+"Log_Warning" = "警告";
+"Source_Parse_Release_From" = "无法解析发布文件：%@";
+"Source_Parse_Release_Error" = "无法解析发布文件：%@";
+"Source_No_Architectures" = "发布文件里没有架构信息：%@ : %@";
+"Source_No_Usable_Architectures" = "发布文件里没有可用架构：%@ : %@";
+"Source_Parse_Release" = "无法解析发布文件。";
+"Source_Status" = "%@ 返回状态 %d。%@";
+"Source_No_Release" = "找不到发布文件：%@";
+"Source_No_Preferred_Arch" = "找不到 %@ 的首选架构";
+"Source_Invalid_Signature" = "GPG 签名无效：%@";
+"Source_No_Signature" = "%@ 没有有效的 GPG 签名";
+"Source_No_Packages" = "找不到插件包列表文件：%@";
+"Source_Bad_Hash" = "%2$@ 里 %1$@ 的哈希校验失败！";
+"Source_Decompress_Failed" = "无法解压 %@ 的插件包列表（%@）：%@";
+
+"Auto_Save_Packages_Checking" = "正在检查已保存的插件包…";
+"Auto_Save_Packages_Using_Local" = "正在使用本地保存的插件包";
+"Auto_Save_Packages_Exists" = "已保存，跳过：%@";
+"Auto_Save_Packages_Saving" = "正在保存插件包：%@";
+"Auto_Save_Packages" = "自动保存插件包";
+"Auto_Save_Packages_Failed" = "无法将插件包保存到 /var/mobile/Downloads/，安装将继续。";
+"Log_Running_Dpkg" = "正在运行 dpkg";
+"Log_Read_Lists" = "正在读取插件包列表...";
+"Log_Build_Tree" = "正在分析依赖关系树...";
+"Log_Read_State" = "正在读取状态信息...";
+"Log_Auto_Installed" = "以下插件包为自动安装，且已不再需要：";
+"Log_Auto_Installed_One" = "以下插件包为自动安装，且已不再需要：";
+"Log_Autoremove_Hint" = "可使用 'apt autoremove' 卸载它们。";
+"Log_Autoremove_Hint_One" = "可使用 'apt autoremove' 卸载它。";
+"Log_Will_Install" = "以下新插件包将被安装：";
+"Log_Will_Upgrade" = "以下插件包将被升级：";
+"Log_Will_Downgrade" = "以下插件包将被降级：";
+"Log_Will_Remove" = "以下插件包将被卸载：";
+"Log_Summary" = "升级 $1 个，新安装 $2 个，卸载 $3 个，未升级 $4 个。";
+"Log_Disk_Used" = "此操作将额外占用 $1 磁盘空间。";
+"Log_Disk_Freed" = "此操作将释放 $1 磁盘空间。";
+"Log_Need_Get" = "需要下载 $1。";
+"Log_Need_Get_Archives" = "需要下载 $1。";
+"Log_Fetched" = "已下载 $1，用时 $2（$3）";
+"Log_Continue" = "是否继续？[Y/n]";
+"Log_Hit" = "命中：$1 $2";
+"Log_Get" = "获取：$1 $2";
+"Log_Ign" = "忽略：$1 $2";
+"Log_Err" = "错误：$1 $2";
+"Log_Index_Failed" = "部分索引文件下载失败。它们已被忽略，或改用旧的文件。";
+"Log_Calculating_Upgrade" = "正在计算更新...";
+"Log_All_Up_To_Date" = "所有插件包均为最新。";
+"Log_Upgradable_One" = "有 $1 个插件包可升级。运行 'apt list --upgradable' 查看。";
+"Log_Upgradable" = "有 $1 个插件包可升级。运行 'apt list --upgradable' 查看它们。";
+"Log_Not_Installed_Removed_Did" = "插件包 $1 未安装，因此未卸载。您指的是 '$2' 吗？";
+"Log_Not_Installed_Removed" = "插件包 $1 未安装，因此未卸载";
+"Log_Note_Select_Instead" = "注意：选择 '$1' 而不是 '$2'";
+"Log_Note_Select_Glob" = "注意：根据通配符 '$2' 选择 '$1'";
+"Log_Note_Select_Regex" = "注意：根据正则表达式 '$2' 选择 '$1'";
+"Log_Note_Select_Task" = "注意：根据任务 '$2' 选择 '$1'";
+"Log_Selected_Version" = "为 $3 选定版本 $1（$2）";
+"Log_Selected_Version_Because" = "由于 $4，为 $3 选定版本 $1（$2）";
+"Log_Skipping_Installed" = "跳过 $1，它已安装且未要求升级。";
+"Log_Signatures_Unverified" = "由于公钥不可用，无法验证以下签名：";
+"Log_Signatures_Invalid" = "以下签名无效：";
+"Log_Virtual_Provided" = "插件包 $1 是虚拟插件包，由以下插件包提供：";
+"Log_Virtual_Cannot_Remove" = "无法卸载像 '$1' 这样的虚拟插件包";
+"Log_File_Changed" = "您的 '$1' 文件已更改，请运行 'apt-get update'。";
+"Log_Already_Newest" = "$1 已经是最新版本（$2）。";
+"Log_Abort" = "已中止。";
+"Log_Subprocess_Error" = "错误：子进程 $1 返回错误码（$2）";
+"Log_Unable_Locate_Package" = "错误：无法定位插件包 $1";
+"Log_Held_Broken" = "错误：无法修正，因为您要求某些插件包保持现状，它们破坏了插件包间的依赖关系。";
+"Log_Unsandboxed_Download" = "警告：文件 '$1' 无法被用户 '$2' 访问，已脱离沙盒以 root 身份下载。";
+"Log_Dpkg_Select" = "正在选择未安装的插件包 $1。";
+"Log_Dpkg_Database" = "（正在读取数据库 ... 当前已安装 $1 个文件和目录。）";
+"Log_Dpkg_Prepare" = "正在准备解包 .../$1 ...";
+"Log_Dpkg_Prepare_Plain" = "正在准备解包 $1 ...";
+"Log_Dpkg_Replacing_Files" = "正在替换旧插件包 $1（$2）中的文件...";
+"Log_Dpkg_Replaced_By" = "文件已被已安装的插件包 $1（$2）替换...";
+"Log_Dpkg_New_Config" = "正在安装新版本的配置文件 $1 ...";
+"Log_Dpkg_Unpack_Over" = "正在解包 $1（$2），覆盖（$3）...";
+"Log_Dpkg_Unpack" = "正在解包 $1（$2）...";
+"Log_Dpkg_Setup" = "正在设置 $1（$2）...";
+"Log_Dpkg_Remove" = "正在卸载 $1（$2）...";
+"Log_Dpkg_Purge" = "正在清除 $1（$2）的配置文件...";
+"Log_Dpkg_Triggers" = "正在处理 $1（$2）的触发器...";
+"Log_Dpkg_Remove_Allow_Install" = "正在卸载 $1（$2），以便安装 $3（$4）...";
+"Log_Dpkg_Remove_Allow_Config" = "正在卸载 $1（$2），以便配置 $3（$4）...";
+"Log_Dpkg_Deconfig_Install" = "正在取消配置 $1（$2），以便安装 $3（$4）...";
+"Log_Dpkg_Deconfig_Config" = "正在取消配置 $1（$2），以便配置 $3（$4）...";
+"Log_Dpkg_Deconfig_Remove" = "正在取消配置 $1（$2），以便卸载 $3（$4）...";
+"Log_Dpkg_Obsolete_Conffile" = "正在移除过时的配置文件 $1 ...";
+"Log_Dpkg_Warning" = "dpkg：警告：";
+"Log_Dpkg_Dir_Not_Empty" = "dpkg：警告：卸载 $1 时，目录 '$2' 不为空，因此未删除";
+"Log_Dpkg_Dir_Mount" = "dpkg：警告：卸载 $1 时无法删除目录 '$2'：$3（该目录可能是挂载点？）";
+"Log_Dpkg_Old_Dir_Not_Empty" = "dpkg：警告：无法删除旧目录 '$1'：目录不为空";
+"Log_Dpkg_Old_Dir_Failed" = "dpkg：警告：无法删除旧目录 '$1'：$2";
+"Log_Dpkg_Missing_Files_List" = "dpkg：警告：插件包 '$1' 的文件列表缺失，假设当前未安装任何文件";
+"Log_Dpkg_Obsolete_Conffile_Modified" = "过时的配置文件 '$1' 已被您修改。";
+"Log_Dpkg_Halted" = "因错误过多，处理已中止。";
+"Log_Dpkg_Script_OldPreRm" = "已安装的插件包 $1 的旧版本移除前脚本子进程返回错误状态 $2";
+"Log_Dpkg_Script_OldPostRm" = "已安装的插件包 $1 的旧版本移除后脚本子进程返回错误状态 $2";
+"Log_Dpkg_Script_PreInst" = "已安装的插件包 $1 的安装前脚本子进程返回错误状态 $2";
+"Log_Dpkg_Script_PostInst" = "已安装的插件包 $1 的安装后脚本子进程返回错误状态 $2";
+"Log_Dpkg_Script_PreRm" = "已安装的插件包 $1 的移除前脚本子进程返回错误状态 $2";
+"Log_Dpkg_Script_PostRm" = "已安装的插件包 $1 的移除后脚本子进程返回错误状态 $2";
+"Log_Dpkg_Subprocess_Failed" = "$1 子进程返回错误状态 $2";
+"Log_Dpkg_Subprocess_Signal" = "$1 子进程被信号（$2）终止$3";
+"Log_Dpkg_Subprocess_Interrupted" = "$1 子进程被中断";
+"Log_Dpkg_Error" = "dpkg：处理插件包 $1（--$2）时出错：";
+"Log_Dpkg_Error_Archive" = "dpkg：处理归档文件 $1（--$2）时出错：";
+"Log_Dpkg_Fatal" = "dpkg：无法恢复的致命错误，正在中止：";
+"Log_Dpkg_Dep_Config" = "dpkg：依赖问题阻止了 $1 的配置：";
+"Log_Dpkg_Dep_Unconfigured" = " 依赖问题 - 保持未配置状态";
+"Log_Dpkg_Errors" = "处理过程中出现错误：";
+"Log_Depends_However" = " $1 依赖于 $2；但是：";
+"Log_Not_Installed" = "  插件包 $1 尚未安装。";
+"Log_Not_Configured" = "  插件包 $1 尚未配置。";
+"Log_E" = "错误：";
+"Log_W" = "警告：";
+"Log_Error_Prefix" = "错误：";
+
+"Reset" = "重置";
+"Log_Dpkg_Downgrade" = "dpkg：警告：正在降级 $1，从 $2 到 $3";
+"Log_Summary_Downgrade" = "升级 $1 个，新安装 $2 个，降级 $3 个，卸载 $4 个，未升级 $5 个。";
+"Log_Unmet_Deps" = "以下插件包存在未满足的依赖关系：";
+"Log_Not_Going_To_Install" = " 但它将不会被安装";
+"Log_Not_Installable" = " 但它无法安装";
+"Log_Unauthenticated" = "警告：以下插件包无法通过身份验证！";
+"Log_Install_Unverified" = "是否在不验证的情况下安装这些插件包？[y/N]";
+"Log_Fix_Broken_Hint" = "可能需要运行 'apt --fix-broken install' 来修正这些问题。";
+"Log_Dpkg_Prepare_Configure" = "正在准备配置 $1（$2）...";
+"Log_Dpkg_Configuring" = "正在配置 $1（$2）...";
+"Log_Dpkg_Error_Prefix" = "dpkg：错误：";
+
+"Copy_All" = "复制全部";
+"Copied" = "已复制";
+"Backup_Select_Count" = "%lu 个插件";
+
+"Backup_Count_Packages" = "%lu 个插件";
+"Backup_Count_Sources" = "%lu 个源";
+
+"Version_Current_Local" = "当前版本：本地安装";
+
+// Sileo Enhance（合并 Sileo_Zh / SileoWarningBlockX / dpkg-fill / ArchIndicator）
+"Enhance_Section" = "增强功能";
+"Enhance_Master" = "启用增强功能";
+"Enhance_Log_Chinese" = "安装日志汉化补漏";
+"Enhance_Hide_Arch_Warning" = "屏蔽架构缺失警告";
+"Enhance_Dpkg_Fix" = "自动修补 dpkg 字段";
+"Enhance_Dpkg_Fix_Now" = "立即修补 dpkg 状态库";
+"Enhance_Dpkg_Fix_Now_Detail" = "补齐缺失的 Maintainer / Description";
+"Enhance_Arch_Indicator" = "架构彩色竖条";
+
+// 源刷新失败提示（区分服务器/证书/网络，避免 522 被说成证书无效）
+"Source_Error_Server" = "服务器或代理返回了 HTTP %d，这不是证书问题；请稍后重试或更换网络。";
+"Source_Error_Server_Busy" = "服务器繁忙或限流，请稍后再试。";
+"Source_Error_TLS" = "TLS 证书校验失败，可能有代理在中间替换证书，请检查代理设置。";
+"Source_Error_Network" = "网络不可达或超时，请检查网络、DNS 或代理。";
+"Source_Using_Cached_Index" = "网络不可达，已沿用上次缓存的索引：%@";

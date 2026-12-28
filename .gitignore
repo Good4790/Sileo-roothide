@@ -1,0 +1,20 @@
+.DS_Store
+
+/Sileo.xcodeproj/xcuserdata/
+/Sileo.xcodeproj/project.xcworkspace/xcuserdata/
+/build/
+/.vscode/
+/.idea/
+/.theos/
+
+/giveMeRoot/bin/
+/packages/
+
+# local build downloads (Apelin)
+/dl/
+
+# files the user drops in for review (Apelin)
+/incoming/
+
+# local design previews (not application assets)
+/Design/
