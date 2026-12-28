@@ -396,6 +396,8 @@ extension SettingsViewController { // UITableViewDataSource
         func setEnabled(_ value: Bool) {
             UserDefaults.standard.set(value, forKey: DepictionTranslation.settingKey)
             NotificationCenter.default.post(name: DepictionTranslation.changed, object: nil)
+            // 刚打开就顺手把翻译引擎预热好，下一个页面不用再等会话
+            if value { DepictionTranslation.warmUp() }
         }
         guard enabled else { setEnabled(false); return }
         cell.sync()

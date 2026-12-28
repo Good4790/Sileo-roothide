@@ -93,6 +93,8 @@ class SileoAppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDe
         _ = DownloadManager.shared
         // Start the language helper for customised localizations
         _ = LanguageHelper.shared
+        // 自动翻译开着就提前把翻译引擎的会话和语言对拉起来
+        DepictionTranslation.warmUp()
 
         
         guard let tabBarController = self.window?.rootViewController as? UITabBarController else {

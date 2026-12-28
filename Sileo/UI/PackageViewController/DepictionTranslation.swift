@@ -28,7 +28,7 @@ enum DepictionTranslation {
     }
     private static let cache: NSCache<NSString, NSString> = {
         let cache = NSCache<NSString, NSString>()
-        cache.countLimit = 500
+        cache.countLimit = 1500
         return cache
     }()
     private static var knownPairs: [[String]]?
@@ -80,12 +80,47 @@ enum DepictionTranslation {
         score(lhs, rhs) > 0
     }
 
+    private static let pairsCacheKey = "SileoTranslatePairsCache"
+
+    private static func loadDiskPairs() -> [[String]]? {
+        guard let stored = UserDefaults.standard.array(forKey: pairsCacheKey) as? [[String]] else { return nil }
+        let pairs = stored.filter { $0.count == 2 }
+        return pairs.isEmpty ? nil : pairs
+    }
+
+    private static func saveDiskPairs(_ pairs: [[String]]) {
+        guard !pairs.isEmpty else { return }
+        UserDefaults.standard.set(pairs, forKey: pairsCacheKey)
+    }
+
+    /// 语言对问一次系统就够了：启动时预热已经拿到并落盘，
+    /// 之后打开页面直接用缓存，绝不为了等一次查询把翻译卡住。
     private static func availablePairs(_ completion: @escaping ([[String]]?) -> Void) {
         if let pairs = knownPairs { completion(pairs); return }
+        if let cached = loadDiskPairs() {
+            knownPairs = cached
+            completion(cached)
+            SileoSystemTranslationPairs { pairs in
+                guard let pairs = pairs, !pairs.isEmpty else { return }
+                knownPairs = pairs
+                saveDiskPairs(pairs)
+            }
+            return
+        }
         SileoSystemTranslationPairs { pairs in
-            if let pairs = pairs { knownPairs = pairs }
+            if let pairs = pairs, !pairs.isEmpty {
+                knownPairs = pairs
+                saveDiskPairs(pairs)
+            }
             completion(pairs)
         }
+    }
+
+    /// 提前拉起翻译会话，首个 depiction 页面就不用再等引擎初始化。
+    static func warmUp() {
+        guard supportedPlatform, isEnabled else { return }
+        if let cached = loadDiskPairs() { knownPairs = cached }
+        SileoWarmUpSystemTranslation()
     }
 
     private static func parts(_ identifier: String) -> Locale {
@@ -264,10 +299,10 @@ enum DepictionTranslation {
             var retried = false
             var handedBack = -1
             var lastIndex = -1
-            // 系统翻译引擎一次只吃一条，纯串行等下来整页要十几秒；
-            // 这里同时挂两条（乱序回来的答案按原文回填），短句多的页面能快一倍左右。
+            // 这个私有引擎会把“紧挨着”发出的请求直接丢掉，丢了就要等到超时，
+            // 并行反而更慢、还漏句；所以保持一条一条发，靠预热和缓存提速。
             var inFlight = 0
-            let maxInFlight = 2
+            let maxInFlight = 1
             var complete: () -> Void = {}
             func carryOn() {
                 guard isCurrent() else { return }
@@ -384,6 +419,32 @@ enum DepictionTranslation {
                     if compared { return comparison(original: depiction, translated: result) }
                 }
             }
+        case "DepictionButtonView":
+            // “Join Our Discord!” 这类按钮的标题就是纯文本，另外有些按钮里嵌标签视图。
+            if let text = depiction["text"] as? String {
+                let translated = translateText(text) { replace($0, .plain) }
+                if translated != text {
+                    result["text"] = translated
+                    if compared { return comparison(original: depiction, translated: result) }
+                }
+            }
+            if let view = depiction["view"] as? [String: Any] {
+                result["view"] = rewrite(view, compared: compared, replace: replace)
+            }
+        case "DepictionTableTextView":
+            // 左标题右内容，两半都是人话。
+            if let title = depiction["title"] as? String {
+                let translated = translateText(title) { replace($0, .plain) }
+                if translated != title { result["title"] = translated }
+            }
+            if let text = depiction["text"] as? String {
+                let translated = translateText(text) { replace($0, .plain) }
+                if translated != text { result["text"] = translated }
+            }
+            if result["title"] as? String != depiction["title"] as? String ||
+                result["text"] as? String != depiction["text"] as? String {
+                if compared { return comparison(original: depiction, translated: result) }
+            }
         case "DepictionLabelView":
             if let text = depiction["text"] as? String {
                 let translated = translateText(text) { replace($0, .plain) }
@@ -405,7 +466,7 @@ enum DepictionTranslation {
                     return copy
                 }
             }
-        case "DepictionSubheaderView":
+        case "DepictionHeaderView", "DepictionSubheaderView":
             // Havoc puts the one-line summary a page opens with in a subheader,
             // not in the Markdown body. Section headers stay as written.
             if let title = depiction["title"] as? String {

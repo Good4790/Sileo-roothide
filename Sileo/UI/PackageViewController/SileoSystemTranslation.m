@@ -45,7 +45,7 @@ static id ReadProperty(id object, NSString *key) {
 
 // The service may deliver multiple callbacks, or none when it rejects the client.
 // Finish on the main queue and break the request/handler lifetime on timeout.
-static void (^FinishOnce(void (^completion)(id)))(id) {
+static void (^FinishOnceWithin(double seconds, void (^completion)(id)))(id) {
     __block void (^pending)(id) = [completion copy];
     void (^finishOnMain)(id) = ^(id value) {
         void (^callback)(id) = pending;
@@ -55,10 +55,16 @@ static void (^FinishOnce(void (^completion)(id)))(id) {
     void (^finish)(id) = ^(id value) {
         dispatch_async(dispatch_get_main_queue(), ^{ finishOnMain(value); });
     };
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 12 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(seconds * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         finishOnMain(nil);
     });
     return finish;
+}
+
+// The engine usually answers within a second. Waiting 12 s for a request it
+// silently dropped is what made a page look frozen, so give up early.
+static void (^FinishOnce(void (^completion)(id)))(id) {
+    return FinishOnceWithin(4.0, completion);
 }
 
 void SileoSystemTranslationPairs(void (^completion)(NSArray<NSArray<NSString *> *> *)) {
@@ -66,7 +72,7 @@ void SileoSystemTranslationPairs(void (^completion)(NSArray<NSArray<NSString *> 
         completion(nil);
         return;
     }
-    void (^finish)(id) = FinishOnce(^(id value) { completion(value); });
+    void (^finish)(id) = FinishOnceWithin(6.0, ^(id value) { completion(value); });
     @try {
         [translatorClass availableLocalePairsForTask:1 completion:^(NSArray *items) {
             @try {
@@ -88,6 +94,18 @@ void SileoSystemTranslationPairs(void (^completion)(NSArray<NSArray<NSString *> 
     } @catch (NSException *exception) {
         finish(nil);
     }
+}
+
+static id SileoTranslationEngine(void);
+
+void SileoWarmUpSystemTranslation(void) {
+    if (!SileoSystemTranslationAvailable()) return;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        // 只建会话、拿语言对，不发任何翻译请求，交给系统自己把模型与网络准备好。
+        id engine = SileoTranslationEngine();
+        if (!engine) return;
+        SileoSystemTranslationPairs(^(NSArray *pairs) { (void)pairs; });
+    });
 }
 
 static NSString *TranslatedText(id result) {
