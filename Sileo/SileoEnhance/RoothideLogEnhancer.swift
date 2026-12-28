@@ -133,7 +133,7 @@ enum RoothideLogEnhancer {
 
     /// 多行纯文本（源刷新错误页）用：过滤 + 补漏翻译。
     static func processMultiline(_ text: String) -> String {
-        guard SileoEnhance.masterEnabled else { return text }
+        guard SileoEnhance.logChineseEnabled else { return text }
         let lines = text.components(separatedBy: "\n")
         let kept = lines.filter { !shouldDrop($0) }
         return kept.map { translate($0) }.joined(separator: "\n")
@@ -141,7 +141,7 @@ enum RoothideLogEnhancer {
 
     /// 富文本版本：按行保留原有属性，只替换文字内容。
     static func processAttributed(_ source: NSAttributedString) -> NSAttributedString {
-        guard SileoEnhance.masterEnabled else { return source }
+        guard SileoEnhance.logChineseEnabled else { return source }
         let text = source.string
         guard !text.isEmpty else { return source }
 

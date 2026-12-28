@@ -218,7 +218,7 @@ static NSMutableSet *SileoActiveTranslationJobs(void) {
     self.token++;
     self.request = nil;
     __weak SileoTranslationJob *weakSelf = self;
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 350 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 150 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
         [weakSelf start];
     });
 }

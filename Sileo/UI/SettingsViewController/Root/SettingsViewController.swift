@@ -89,7 +89,7 @@ class SettingsViewController: BaseSettingsViewController, ThemeSelected {
 
 extension SettingsViewController { // UITableViewDataSource
     override func numberOfSections(in tableView: UITableView) -> Int {
-        5
+        4
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -99,11 +99,10 @@ extension SettingsViewController { // UITableViewDataSource
         case 1: // Themes
             return 5
         case 2:
-            return DepictionTranslation.supportedPlatform ? 14 : 13
+            // 原有设置行，后面紧跟四个增强开关（不再单列“增强功能”分区）
+            return (DepictionTranslation.supportedPlatform ? 14 : 13) + 4
         case 3: // About section
             return 5
-        case 4: // Sileo Enhance（合并进来的四个补丁）
-            return 6
         default:
             return 0
         }
@@ -235,7 +234,8 @@ extension SettingsViewController { // UITableViewDataSource
                     self.changeAutomaticTranslation(enabled, cell: cell)
                 }
             default:
-                fatalError("You done goofed")
+                let enhanceBase = DepictionTranslation.supportedPlatform ? 14 : 13
+                return self.enhanceSwitchCell(forEnhanceRow: indexPath.row - enhanceBase)
             }
             cell.sync()
             return cell
@@ -269,61 +269,41 @@ extension SettingsViewController { // UITableViewDataSource
             default:
                 fatalError("You done goofed")
             }
-        case 4: // Sileo Enhance
-            switch indexPath.row {
-            case 0:
-                let cell = self.enhanceSwitchCell(key: SileoEnhance.masterKey,
-                                                  titleKey: "Enhance_Master",
-                                                  fallback: true)
-                cell.control.isEnabled = true
-                return cell
-            case 1:
-                return self.enhanceSwitchCell(key: SileoEnhance.logChineseKey,
-                                              titleKey: "Enhance_Log_Chinese",
-                                              fallback: true)
-            case 2:
-                return self.enhanceSwitchCell(key: SileoEnhance.hideArchWarningKey,
-                                              titleKey: "Enhance_Hide_Arch_Warning",
-                                              fallback: true)
-            case 3:
-                return self.enhanceSwitchCell(key: SileoEnhance.dpkgFixKey,
-                                              titleKey: "Enhance_Dpkg_Fix",
-                                              fallback: true)
-            case 4:
-                let cell = self.reusableCell(withStyle: .value1, reuseIdentifier: "EnhanceDpkgFixNowCell")
-                cell.textLabel?.text = String(localizationKey: "Enhance_Dpkg_Fix_Now")
-                cell.detailTextLabel?.text = String(localizationKey: "Enhance_Dpkg_Fix_Now_Detail")
-                cell.textLabel?.textColor = SileoEnhance.masterEnabled ? .tintColor : .secondaryLabel
-                cell.selectionStyle = SileoEnhance.masterEnabled ? .default : .none
-                return cell
-            case 5:
-                return self.enhanceSwitchCell(key: SileoEnhance.archIndicatorKey,
-                                              titleKey: "Enhance_Arch_Indicator",
-                                              fallback: true)
-            default:
-                fatalError("You done goofed")
-            }
         default:
             return UITableViewCell()
         }
     }
 
-    /// 带总开关联动的开关单元格：总开关关掉时子开关变灰不可点。
+    /// 第 2 分区里“自动翻译”下面那四个开关，按顺序对应。
+    private func enhanceSwitchCell(forEnhanceRow row: Int) -> SettingsSwitchTableViewCell {
+        switch row {
+        case 0:
+            return enhanceSwitchCell(key: SileoEnhance.logChineseKey,
+                                     titleKey: "Enhance_Log_Chinese", fallback: true)
+        case 1:
+            return enhanceSwitchCell(key: SileoEnhance.hideArchWarningKey,
+                                     titleKey: "Enhance_Hide_Arch_Warning", fallback: true)
+        case 2:
+            return enhanceSwitchCell(key: SileoEnhance.dpkgFixKey,
+                                     titleKey: "Enhance_Dpkg_Fix", fallback: true)
+        default:
+            return enhanceSwitchCell(key: SileoEnhance.archIndicatorKey,
+                                     titleKey: "Enhance_Arch_Indicator", fallback: true)
+        }
+    }
+
     private func enhanceSwitchCell(key: String, titleKey: String, fallback: Bool) -> SettingsSwitchTableViewCell {
         let cell = SettingsSwitchTableViewCell()
         cell.amyPogLabel.text = String(localizationKey: titleKey)
         cell.fallback = fallback
         cell.defaultKey = key
-        cell.control.isEnabled = SileoEnhance.masterEnabled || key == SileoEnhance.masterKey
-        cell.onChange = { [weak self] value in
+        cell.control.isEnabled = true
+        cell.onChange = { value in
             SileoEnhance.write(value, forKey: key)
             SileoEnhance.broadcastChange()
             if key == SileoEnhance.archIndicatorKey {
                 NotificationCenter.default.post(name: PackageListManager.reloadNotification, object: nil)
                 NotificationCenter.default.post(name: PackageListManager.stateChange, object: nil)
-            }
-            if key == SileoEnhance.masterKey {
-                self?.tableView.reloadSections(IndexSet(integer: 4), with: .none)
             }
         }
         cell.sync()
@@ -373,8 +353,6 @@ extension SettingsViewController { // UITableViewDataSource
                 self.navigationController?.pushViewController(menuSettingsVC, animated: true)
             default: break
             }
-        case 4: // Sileo Enhance
-            if indexPath.row == 4 { self.repairDpkgStatus(force: true) }
         case 3: // About section
             switch indexPath.row {
             case 0:
@@ -409,8 +387,6 @@ extension SettingsViewController { // UITableViewDataSource
             return String(localizationKey: "Settings")
         case 3: // About section
             return String(localizationKey: "About")
-        case 4:
-            return String(localizationKey: "Enhance_Section")
         default:
             return nil
         }
@@ -439,18 +415,6 @@ extension SettingsViewController { // UITableViewDataSource
             }
         })
         present(alert, animated: true)
-    }
-
-    /// 立即修补 dpkg 状态库（dpkg-fill 的原生版本）。
-    private func repairDpkgStatus(force: Bool) {
-        guard SileoEnhance.masterEnabled, force || SileoEnhance.dpkgFixEnabled else { return }
-        DpkgFieldFixer.repair { [weak self] outcome in
-            guard let self = self, self.viewIfLoaded?.window != nil else { return }
-            let title = String(localizationKey: "Enhance_Dpkg_Fix_Now")
-            let alert = UIAlertController(title: title, message: outcome.message, preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: String(localizationKey: "OK"), style: .default))
-            self.present(alert, animated: true)
-        }
     }
 
     private func cacheClear() {

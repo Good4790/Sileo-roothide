@@ -1371,10 +1371,9 @@ class DownloadsTableViewController: SileoViewController {
                 installedToRecord.forEach { InstalledSourceStore.record($0) }
                 removedToForget.forEach { InstalledSourceStore.remove(identifier: $0) }
             }
-            // dpkg 报“缺少 Maintainer / Description”时顺手把 status 补干净，
-            // 下次安装就不会再刷这些警告（对应 dpkg-fill 0.3.4）。
-            if SileoEnhance.dpkgFixEnabled, let log = self.detailsAttributedString?.string,
-               RoothideLogEnhancer.logNeedsDpkgFix(log) {
+            // 每次 apt 跑完都自动判断一次：缺 Maintainer / Description 才补齐，
+            // 没有缺失就直接跳过（不再需要手动点“立即修补”）。
+            if SileoEnhance.dpkgFixEnabled {
                 DpkgFieldFixer.repair { outcome in
                     guard outcome.succeeded, outcome.fixedCount > 0 else { return }
                     NSLog("SileoLog: SileoEnhance dpkg-fill \(outcome.message)")

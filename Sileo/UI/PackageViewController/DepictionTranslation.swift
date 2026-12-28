@@ -174,11 +174,31 @@ enum DepictionTranslation {
         let noDescription = String(localizationKey: "Package_No_Description_Available")
         guard #available(iOS 15.0, *) else { completion(nil, true); return }
         let recognizer = NLLanguageRecognizer()
+        // 一句短英文（例如形容里的 “AppTools for iOS15-17 Roothide”）在 NLLanguageRecognizer
+        // 里置信度天然很低，用 0.55 的固定门槛会把它判成“语言未知”，
+        // 于是这行就原样留在英文里、整页还挂上“翻译未完成”。
+        func looksLikeLatinProse(_ text: String) -> Bool {
+            var letters = 0
+            for scalar in text.unicodeScalars {
+                if scalar.isASCII {
+                    if CharacterSet.letters.contains(scalar) { letters += 1 }
+                } else if !CharacterSet.whitespacesAndNewlines.contains(scalar) {
+                    return false
+                }
+            }
+            return letters >= 2
+        }
         func detect(_ text: String) -> String? {
             recognizer.reset()
             recognizer.processString(text)
-            guard let detected = recognizer.dominantLanguage, detected != .undetermined,
-                  recognizer.languageHypotheses(withMaximum: 1)[detected, default: 0] >= 0.55 else { return nil }
+            guard let detected = recognizer.dominantLanguage, detected != .undetermined else {
+                return looksLikeLatinProse(text) ? "en" : nil
+            }
+            // 短句用更低的门槛，长段落仍要求 0.55，避免把混排的整段判错。
+            let threshold: Double = text.count <= 60 ? 0.25 : 0.55
+            let confidence = recognizer.languageHypotheses(withMaximum: 1)[detected, default: 0]
+            if confidence >= threshold { return detected.rawValue }
+            if looksLikeLatinProse(text) { return "en" }
             return detected.rawValue
         }
         let tabs = depictionGroups(depiction)
@@ -244,79 +264,90 @@ enum DepictionTranslation {
             var retried = false
             var handedBack = -1
             var lastIndex = -1
+            // 系统翻译引擎一次只吃一条，纯串行等下来整页要十几秒；
+            // 这里同时挂两条（乱序回来的答案按原文回填），短句多的页面能快一倍左右。
+            var inFlight = 0
+            let maxInFlight = 2
+            var complete: () -> Void = {}
             func carryOn() {
                 guard isCurrent() else { return }
-                guard position < queue.count else {
-                    if !retried, !missed.isEmpty {
-                        retried = true
-                        queue = missed
-                        missed = []
-                        position = 0
-                        carryOn()
+                while inFlight < maxInFlight {
+                    guard position < queue.count else {
+                        guard inFlight == 0 else { return }
+                        if !retried, !missed.isEmpty {
+                            retried = true
+                            queue = missed
+                            missed = []
+                            position = 0
+                            continue
+                        }
+                        finish()
                         return
                     }
-                    finish()
-                    return
-                }
-                let index = queue[position]
-                position += 1
-                if !retried, let progress = progress, lastIndex >= 0,
-                   pieceGroup[index] != pieceGroup[lastIndex], handedBack != pieceGroup[lastIndex],
-                   !translations.isEmpty {
-                    handedBack = pieceGroup[lastIndex]
-                    progress(buildResult())
-                }
-                lastIndex = index
-                let piece = pieces[index]
-                guard let pairs = resolvedPairs else {
-                    availablePairs { pairs in
-                        guard isCurrent() else { return }
-                        resolvedPairs = pairs ?? []
-                        position -= 1
-                        carryOn()
+                    let index = queue[position]
+                    position += 1
+                    if !retried, let progress = progress, lastIndex >= 0,
+                       pieceGroup[index] != pieceGroup[lastIndex], handedBack != pieceGroup[lastIndex],
+                       !translations.isEmpty {
+                        handedBack = pieceGroup[lastIndex]
+                        progress(buildResult())
                     }
-                    return
-                }
-                let pair = pairs.filter { $0.count == 2 && score($0[0], piece.source) > 0 && score($0[1], target) > 0 }
-                    .max { score($0[0], piece.source) * 4 + score($0[1], target) < score($1[0], piece.source) * 4 + score($1[1], target) }
-                guard let pair = pair else {
-                    failed(piece, pair: nil)
-                    incomplete = true
-                    DispatchQueue.main.async { carryOn() }
-                    return
-                }
-                let key = ("system:" + pair[0] + ">" + pair[1] + "\n" + piece.text) as NSString
-                func record(_ translated: String) {
-                    translations[piece.text] = translated
-                    DispatchQueue.main.async { carryOn() }
-                }
-                if let answer = cache.object(forKey: key) {
-                    record(answer as String)
-                    return
-                }
-                func request(_ onlyOffline: Bool) {
-                    guard isCurrent() else { return }
-                    let cancel = SileoSystemTranslate(piece.text, pair[0], pair[1], onlyOffline) { answer in
-                        register(0, nil)
-                        guard isCurrent() else { return }
-                        if let cleanAnswer = answer?.trimmingCharacters(in: .whitespacesAndNewlines),
-                           !cleanAnswer.isEmpty {
-                            cache.setObject(cleanAnswer as NSString, forKey: key)
-                            record(cleanAnswer)
-                        } else if !onlyOffline {
-                            // This piece, not the rest of the page: one failure used to
-                            // send every later fragment to an offline model that most
-                            // devices do not have.
-                            request(true)
-                        } else {
-                            failed(piece, pair: pair)
-                            if retried { incomplete = true } else { missed.append(index) }
+                    lastIndex = index
+                    let piece = pieces[index]
+                    guard let pairs = resolvedPairs else {
+                        availablePairs { pairs in
+                            guard isCurrent() else { return }
+                            resolvedPairs = pairs ?? []
+                            position -= 1
                             carryOn()
                         }
+                        return
                     }
-                    register(0, cancel)
+                    let pair = pairs.filter { $0.count == 2 && score($0[0], piece.source) > 0 && score($0[1], target) > 0 }
+                        .max { score($0[0], piece.source) * 4 + score($0[1], target) < score($1[0], piece.source) * 4 + score($1[1], target) }
+                    guard let pair = pair else {
+                        failed(piece, pair: nil)
+                        incomplete = true
+                        continue
+                    }
+                    let key = ("system:" + pair[0] + ">" + pair[1] + "\n" + piece.text) as NSString
+                    if let answer = cache.object(forKey: key) {
+                        translations[piece.text] = answer as String
+                        continue
+                    }
+                    inFlight += 1
+                    func record(_ translated: String) {
+                        translations[piece.text] = translated
+                        DispatchQueue.main.async { complete() }
+                    }
+                    func request(_ onlyOffline: Bool) {
+                        guard isCurrent() else { return }
+                        let cancel = SileoSystemTranslate(piece.text, pair[0], pair[1], onlyOffline) { answer in
+                            register(0, nil)
+                            guard isCurrent() else { return }
+                            if let cleanAnswer = answer?.trimmingCharacters(in: .whitespacesAndNewlines),
+                               !cleanAnswer.isEmpty {
+                                cache.setObject(cleanAnswer as NSString, forKey: key)
+                                record(cleanAnswer)
+                            } else if !onlyOffline {
+                                // This piece, not the rest of the page: one failure used to
+                                // send every later fragment to an offline model that most
+                                // devices do not have.
+                                request(true)
+                            } else {
+                                failed(piece, pair: pair)
+                                if retried { incomplete = true } else { missed.append(index) }
+                                DispatchQueue.main.async { complete() }
+                            }
+                        }
+                        register(0, cancel)
+                    }
+                    request(false)
                 }
-                request(false)
+            }
+            complete = {
+                inFlight = max(0, inFlight - 1)
+                carryOn()
             }
             carryOn()
         }

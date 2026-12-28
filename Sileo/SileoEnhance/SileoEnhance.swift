@@ -2,8 +2,7 @@
 //  SileoEnhance.swift
 //  Sileo
 //
-//  合并进来的增强开关：总开关 + 四个子功能。
-//  总开关关闭时，四个子功能全部不生效（联动）。
+//  合并进来的四个增强开关。没有总开关了：每个功能各自独立生效。
 //
 
 import Foundation
@@ -12,7 +11,6 @@ enum SileoEnhance {
 
     // MARK: - Keys
 
-    static let masterKey = "SileoEnhanceMaster"
     static let logChineseKey = "SileoEnhanceLogChinese"
     static let hideArchWarningKey = "SileoEnhanceHideArchWarning"
     static let dpkgFixKey = "SileoEnhanceDpkgFix"
@@ -23,20 +21,10 @@ enum SileoEnhance {
 
     // MARK: - State
 
-    static var masterEnabled: Bool {
-        bool(forKey: masterKey, fallback: true)
-    }
-
-    /// 子功能是否生效：总开关关掉时一律视为关闭。
-    static func isOn(_ key: String) -> Bool {
-        guard masterEnabled else { return false }
-        return bool(forKey: key, fallback: true)
-    }
-
-    static var logChineseEnabled: Bool { isOn(logChineseKey) }
-    static var hideArchWarningEnabled: Bool { isOn(hideArchWarningKey) }
-    static var dpkgFixEnabled: Bool { isOn(dpkgFixKey) }
-    static var archIndicatorEnabled: Bool { isOn(archIndicatorKey) }
+    static var logChineseEnabled: Bool { bool(forKey: logChineseKey, fallback: true) }
+    static var hideArchWarningEnabled: Bool { bool(forKey: hideArchWarningKey, fallback: true) }
+    static var dpkgFixEnabled: Bool { bool(forKey: dpkgFixKey, fallback: true) }
+    static var archIndicatorEnabled: Bool { bool(forKey: archIndicatorKey, fallback: true) }
 
     // MARK: - Helper
 
