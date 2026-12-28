@@ -51,18 +51,29 @@ final class ArchitectureIndicatorView: UIView {
     /// 返回是否显示。
     @discardableResult
     func apply(architecture: String?) -> Bool {
-        guard SileoEnhance.archIndicatorEnabled, let color = ArchIndicator.color(for: architecture) else {
-            isHidden = true
+        // 还没挂进视图树时不画，避免在 cell 复用的中间状态里操作它。
+        guard superview != nil, SileoEnhance.archIndicatorEnabled,
+              let color = ArchIndicator.color(for: architecture) else {
+            setBarHidden(true)
             return false
         }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
         backgroundColor = color
-        isHidden = false
+        CATransaction.commit()
+        setBarHidden(false)
         return true
+    }
+
+    /// 状态没变就不发 setHidden，减少对已失效视图发消息的机会。
+    private func setBarHidden(_ hidden: Bool) {
+        guard isHidden != hidden else { return }
+        isHidden = hidden
     }
 
     /// 贴在图标左侧：图标 minX 再往左让出 barGap + barWidth。
     func attach(to iconView: UIView?) {
-        guard let iconView = iconView, iconView.bounds.width > 0, !isHidden else { return }
+        guard superview != nil, let iconView = iconView, iconView.bounds.width > 0, !isHidden else { return }
         frame = CGRect(x: iconView.frame.minX - ArchIndicator.barGap - ArchIndicator.barWidth,
                        y: iconView.frame.midY - ArchIndicator.barHeight / 2,
                        width: ArchIndicator.barWidth,

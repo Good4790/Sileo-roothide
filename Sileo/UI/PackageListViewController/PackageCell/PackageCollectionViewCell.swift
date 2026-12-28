@@ -24,7 +24,31 @@ class PackageCollectionViewCell: SwipeCollectionViewCell {
     var stateBadgeView: PackageStateBadgeView?
 
     /// 架构彩色竖条（ArchIndicator 合并进来的实现）。
-    private let archIndicatorView = ArchitectureIndicatorView(frame: .zero)
+    /// 懒创建：只有真要显示时才建视图并挂到 contentView，
+    /// 避免在 cell 初始化/复用的中间状态里碰一个还没进视图树的子视图。
+    private var archIndicatorView: ArchitectureIndicatorView?
+
+    /// 取竖条视图，没有就建一个并挂进 contentView。
+    private func installArchIndicatorIfNeeded() -> ArchitectureIndicatorView {
+        if let view = archIndicatorView {
+            return view
+        }
+        let view = ArchitectureIndicatorView(frame: .zero)
+        view.isHidden = true
+        contentView.addSubview(view)
+        archIndicatorView = view
+        return view
+    }
+
+    /// 按包显示的架构刷新竖条。
+    private func refreshArchIndicator(for package: Package) {
+        let view = installArchIndicatorIfNeeded()
+        view.apply(architecture: package.architecture)
+        view.attach(to: imageView)
+        if !view.isHidden {
+            contentView.bringSubviewToFront(view)
+        }
+    }
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -60,8 +84,13 @@ class PackageCollectionViewCell: SwipeCollectionViewCell {
             
             self.refreshState()
             self.checkPurchaseStatus()
-            self.archIndicatorView.apply(architecture: targetPackage?.architecture)
-            self.setNeedsLayout()
+            if let package = targetPackage {
+                self.refreshArchIndicator(for: package)
+                self.setNeedsLayout()
+            } else {
+                // prepareForReuse 会把 targetPackage 置空；这条路径上不再对竖条发任何消息
+                self.archIndicatorView?.isHidden = true
+            }
         }
     }
     
@@ -141,8 +170,7 @@ class PackageCollectionViewCell: SwipeCollectionViewCell {
         stateBadgeView?.translatesAutoresizingMaskIntoConstraints = false
         stateBadgeView?.state = .installed
 
-        // 架构竖条要在图标左侧，先加进 contentView，坐标在 layoutSubviews 里算。
-        self.contentView.addSubview(archIndicatorView)
+        // 架构竖条在 layoutSubviews 里按需创建并定位（见 installArchIndicatorIfNeeded）
         
         if let stateBadgeView = stateBadgeView {
             self.contentView.addSubview(stateBadgeView)
@@ -180,10 +208,10 @@ class PackageCollectionViewCell: SwipeCollectionViewCell {
             separatorView?.isHidden = false
         }
 
-        // 竖条跟着图标走；图标还没布局时先等下一轮。
-        archIndicatorView.attach(to: imageView)
-        if !archIndicatorView.isHidden {
-            contentView.bringSubviewToFront(archIndicatorView)
+        // 竖条跟着图标走；还没创建（或已隐藏）时什么都不做。
+        if let indicator = archIndicatorView, indicator.superview != nil, !indicator.isHidden {
+            indicator.attach(to: imageView)
+            contentView.bringSubviewToFront(indicator)
         }
     }
     
