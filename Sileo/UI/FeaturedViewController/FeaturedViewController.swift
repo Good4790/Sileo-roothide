@@ -94,7 +94,11 @@ final class FeaturedViewController: SileoViewController, UIScrollViewDelegate, F
             {
                 // 修复挪到后台，绝不再用一个没有按钮的弹窗挡住整个 App：
                 // 以前 dpkg --configure 一旦报错或卡住，Sileo 就完全没法用了。
-                guard !FeaturedViewController.dpkgRepairRunning else { return }
+                guard !FeaturedViewController.dpkgRepairRunning else {
+                    // 上一次修复还没跑完，别再 spawn 一个 dpkg，但列表照样刷新。
+                    DownloadManager.shared.reloadData(recheckPackages: true)
+                    return
+                }
                 FeaturedViewController.dpkgRepairRunning = true
                 DispatchQueue.global(qos: .default).async {
                     let (status, output, errorOutput) = spawnAsRoot(args: [CommandPath.dpkg, "--configure", "-a"])
