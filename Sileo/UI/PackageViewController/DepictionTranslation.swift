@@ -28,7 +28,7 @@ enum DepictionTranslation {
     }
     private static let cache: NSCache<NSString, NSString> = {
         let cache = NSCache<NSString, NSString>()
-        cache.countLimit = 1500
+        cache.countLimit = 4999
         return cache
     }()
     private static var knownPairs: [[String]]?
