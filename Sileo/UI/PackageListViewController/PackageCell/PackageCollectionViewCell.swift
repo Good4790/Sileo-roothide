@@ -40,13 +40,22 @@ class PackageCollectionViewCell: SwipeCollectionViewCell {
         return view
     }
 
+    /// 上一次画上去的架构。同一个架构不再重复上色/切显隐，
+    /// 长列表快速滚动时省掉每格一次的 CATransaction 与层级调整。
+    private var renderedArchitecture: String?
+
     /// 按包显示的架构刷新竖条。
     private func refreshArchIndicator(for package: Package) {
         let view = installArchIndicatorIfNeeded()
-        view.apply(architecture: package.architecture)
-        view.attach(to: imageView)
-        if !view.isHidden {
-            contentView.bringSubviewToFront(view)
+        if renderedArchitecture != package.architecture {
+            renderedArchitecture = package.architecture
+            view.apply(architecture: package.architecture)
+            view.attach(to: imageView)
+            if !view.isHidden {
+                contentView.bringSubviewToFront(view)
+            }
+        } else if !view.isHidden {
+            view.attach(to: imageView)
         }
     }
     
@@ -90,6 +99,7 @@ class PackageCollectionViewCell: SwipeCollectionViewCell {
             } else {
                 // prepareForReuse 会把 targetPackage 置空；这条路径上不再对竖条发任何消息
                 self.archIndicatorView?.isHidden = true
+                self.renderedArchitecture = nil
             }
         }
     }

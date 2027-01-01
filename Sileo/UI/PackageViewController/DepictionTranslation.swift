@@ -23,8 +23,36 @@ enum DepictionTranslation {
 
     struct Result {
         let translated: [String: Any]
-        let compared: [String: Any]
         let incomplete: Bool
+        /// 对照模式（原文/译文并排）是第二棵完整的视图树，
+        /// 大多数时候用户只开普通译文，没必要每段翻译都白建一遍。
+        var compared: [String: Any] { comparedBox.value }
+
+        final class ComparedBox {
+            private var stored: [String: Any]?
+            private let build: () -> [String: Any]
+            init(_ build: @escaping () -> [String: Any]) { self.build = build }
+            var value: [String: Any] {
+                if let stored = stored { return stored }
+                let made = build()
+                stored = made
+                return made
+            }
+        }
+
+        private let comparedBox: ComparedBox
+
+        init(translated: [String: Any], compared: [String: Any], incomplete: Bool) {
+            self.translated = translated
+            self.incomplete = incomplete
+            self.comparedBox = ComparedBox { compared }
+        }
+
+        init(translated: [String: Any], incomplete: Bool, compared build: @escaping () -> [String: Any]) {
+            self.translated = translated
+            self.incomplete = incomplete
+            self.comparedBox = ComparedBox(build)
+        }
     }
     private static let cache: NSCache<NSString, NSString> = {
         let cache = NSCache<NSString, NSString>()
@@ -200,72 +228,84 @@ enum DepictionTranslation {
             if let work = work { work.register(key, cancel) } else { cancel?() }
         }
         guard isCurrent(), SileoSystemTranslationAvailable() else { completion(nil, true); return }
-        var seen = Set<String>()
-        var fragments = [String]()
-        var fragmentGroup = [Int]()
         var pieces = [Piece]()
         var pieceGroup = [Int]()
+        var hasUnknownSource = false
         let placeholder = String(localizationKey: "Package_Changelogs_Unavailable")
         let noDescription = String(localizationKey: "Package_No_Description_Available")
         guard #available(iOS 15.0, *) else { completion(nil, true); return }
-        let recognizer = NLLanguageRecognizer()
-        // 一句短英文（例如形容里的 “AppTools for iOS15-17 Roothide”）在 NLLanguageRecognizer
-        // 里置信度天然很低，用 0.55 的固定门槛会把它判成“语言未知”，
-        // 于是这行就原样留在英文里、整页还挂上“翻译未完成”。
-        func looksLikeLatinProse(_ text: String) -> Bool {
-            var letters = 0
-            for scalar in text.unicodeScalars {
-                if scalar.isASCII {
-                    if CharacterSet.letters.contains(scalar) { letters += 1 }
-                } else if !CharacterSet.whitespacesAndNewlines.contains(scalar) {
-                    return false
+        let tabs = depictionGroups(depiction)
+        // 收集片段和逐句识别语言是纯 CPU 活：一个长详情页有几十段，
+        // 正则遍历加 NLLanguageRecognizer 如果全压在主线程上，页面第一帧会明显发顿。
+        // 这一整段丢到后台，主线程只负责最后拿到结果开始发请求。
+        DispatchQueue.global(qos: .userInitiated).async {
+            let recognizer = NLLanguageRecognizer()
+            func looksLikeLatinProse(_ text: String) -> Bool {
+                var letters = 0
+                for scalar in text.unicodeScalars {
+                    if scalar.isASCII {
+                        if CharacterSet.letters.contains(scalar) { letters += 1 }
+                    } else if !CharacterSet.whitespacesAndNewlines.contains(scalar) {
+                        return false
+                    }
+                }
+                return letters >= 2
+            }
+            func detect(_ text: String) -> String? {
+                recognizer.reset()
+                recognizer.processString(text)
+                guard let detected = recognizer.dominantLanguage, detected != .undetermined else {
+                    return looksLikeLatinProse(text) ? "en" : nil
+                }
+                // 短句用更低的门槛，长段落仍要求 0.55，避免把混排的整段判错。
+                let threshold: Double = text.count <= 60 ? 0.25 : 0.55
+                let confidence = recognizer.languageHypotheses(withMaximum: 1)[detected, default: 0]
+                if confidence >= threshold { return detected.rawValue }
+                if looksLikeLatinProse(text) { return "en" }
+                return detected.rawValue
+            }
+            var seen = Set<String>()
+            var fragments = [String]()
+            var fragmentGroup = [Int]()
+            func collect(_ text: String, group: Int) -> String {
+                if text.contains(where: \.isLetter), text != placeholder, text != noDescription,
+                   seen.insert(text).inserted {
+                    fragments.append(text)
+                    fragmentGroup.append(group)
+                }
+                return text
+            }
+            for (index, tab) in tabs.enumerated() {
+                _ = DepictionTranslation.rewrite(tab) { text, _ in collect(text, group: index) }
+                // A tab's own button title sits outside its views.
+                if let name = tab["tabname"] as? String, !name.isEmpty {
+                    _ = DepictionTranslation.translateText(name) { collect($0, group: index) }
                 }
             }
-            return letters >= 2
-        }
-        func detect(_ text: String) -> String? {
-            recognizer.reset()
-            recognizer.processString(text)
-            guard let detected = recognizer.dominantLanguage, detected != .undetermined else {
-                return looksLikeLatinProse(text) ? "en" : nil
+            let pageLanguage = source == nil ? detect(fragments.prefix(24).joined(separator: "\n")) : nil
+            var collectedPieces = [Piece]()
+            var collectedGroups = [Int]()
+            var unknownSource = false
+            for (index, text) in fragments.enumerated() {
+                let detected = source ?? detect(text) ?? pageLanguage
+                guard let detected = detected else { unknownSource = true; continue }
+                guard !DepictionTranslation.matchesLanguage(detected, target) else { continue }
+                // Do not use an English page-wide fallback to translate existing Chinese.
+                let han = text.unicodeScalars.contains { (0x3400...0x9FFF).contains($0.value) || (0x20000...0x323AF).contains($0.value) }
+                if source == nil, DepictionTranslation.parts(target).languageCode == "zh",
+                   DepictionTranslation.parts(detected).languageCode == "zh" || (han && detected != "ja" && detected != "ko") { continue }
+                collectedPieces.append(Piece(text: text, source: detected))
+                collectedGroups.append(fragmentGroup[index])
             }
-            // 短句用更低的门槛，长段落仍要求 0.55，避免把混排的整段判错。
-            let threshold: Double = text.count <= 60 ? 0.25 : 0.55
-            let confidence = recognizer.languageHypotheses(withMaximum: 1)[detected, default: 0]
-            if confidence >= threshold { return detected.rawValue }
-            if looksLikeLatinProse(text) { return "en" }
-            return detected.rawValue
-        }
-        let tabs = depictionGroups(depiction)
-        func collect(_ text: String, group: Int) -> String {
-            if text.contains(where: \.isLetter), text != placeholder, text != noDescription,
-               seen.insert(text).inserted {
-                fragments.append(text)
-                fragmentGroup.append(group)
-            }
-            return text
-        }
-        for (index, tab) in tabs.enumerated() {
-            _ = rewrite(tab) { text, _ in collect(text, group: index) }
-            // A tab's own button title sits outside its views.
-            if let name = tab["tabname"] as? String, !name.isEmpty {
-                _ = translateText(name) { collect($0, group: index) }
+            DispatchQueue.main.async {
+                guard isCurrent() else { return }
+                pieces = collectedPieces
+                pieceGroup = collectedGroups
+                hasUnknownSource = unknownSource
+                guard !pieces.isEmpty else { completion(nil, hasUnknownSource); return }
+                run()
             }
         }
-        let pageLanguage = source == nil ? detect(fragments.prefix(24).joined(separator: "\n")) : nil
-        var hasUnknownSource = false
-        for (index, text) in fragments.enumerated() {
-            let detected = source ?? detect(text) ?? pageLanguage
-            guard let detected = detected else { hasUnknownSource = true; continue }
-            guard !matchesLanguage(detected, target) else { continue }
-            // Do not use an English page-wide fallback to translate existing Chinese.
-            let han = text.unicodeScalars.contains { (0x3400...0x9FFF).contains($0.value) || (0x20000...0x323AF).contains($0.value) }
-            if source == nil, parts(target).languageCode == "zh",
-               parts(detected).languageCode == "zh" || (han && detected != "ja" && detected != "ko") { continue }
-            pieces.append(Piece(text: text, source: detected))
-            pieceGroup.append(fragmentGroup[index])
-        }
-        guard !pieces.isEmpty else { completion(nil, hasUnknownSource); return }
         func run() {
             guard isCurrent() else { return }
             var resolvedPairs: [[String]]?
@@ -282,9 +322,11 @@ enum DepictionTranslation {
                     case .html: return escapeHTML(answer)
                     }
                 }
-                return Result(translated: rewrite(depiction, replace: replace),
-                              compared: rewrite(depiction, compared: true, replace: replace),
-                              incomplete: incomplete)
+                let translated = rewrite(depiction, replace: replace)
+                // 对照树只在真的切到对照模式时才建，省掉一半重绘开销。
+                return Result(translated: translated, incomplete: incomplete) {
+                    rewrite(depiction, compared: true, replace: replace)
+                }
             }
             func finish() {
                 guard !translations.isEmpty else { completion(nil, incomplete); return }

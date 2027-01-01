@@ -1237,6 +1237,39 @@ class DownloadsTableViewController: SileoViewController {
         queueCompleted()
     }
     
+    /// 日志是逐行吐出来的。以前每来一行就把整段 attributed string 重新塞给
+    /// UITextView，TextKit 要整段重排一次；装一个包几十上百行，界面就一路卡。
+    /// 现在合并成每 0.2 秒最多刷一次，滚动也跟着刷一次，行数再多也不会卡。
+    private var detailsRefreshScheduled = false
+    private var detailsNeedsScrollToEnd = false
+    private static let detailsTextLimit = 200_000
+
+    private func scheduleDetailsRefresh(scrollToEnd: Bool = true) {
+        detailsNeedsScrollToEnd = detailsNeedsScrollToEnd || scrollToEnd
+        guard !detailsRefreshScheduled else { return }
+        detailsRefreshScheduled = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            guard let self = self else { return }
+            self.detailsRefreshScheduled = false
+            self.flushDetailsRefresh()
+        }
+    }
+
+    private func flushDetailsRefresh() {
+        guard let details = self.detailsAttributedString else { return }
+        // 一份超长日志只保留尾部，避免越装越慢。
+        let limit = DownloadsTableViewController.detailsTextLimit
+        if details.length > limit {
+            details.deleteCharacters(in: NSRange(location: 0, length: details.length - limit))
+        }
+        detailsTextView?.attributedText = self.transform(attributedString: details)
+        if detailsNeedsScrollToEnd {
+            detailsNeedsScrollToEnd = false
+            let end = max(0, details.string.count - 1)
+            detailsTextView?.scrollRangeToVisible(NSRange(location: end, length: 0))
+        }
+    }
+
     private func transform(attributedString: NSMutableAttributedString) -> NSMutableAttributedString {
         let font = UIFont(name: "Menlo-Regular", size: 12) ?? UIFont.systemFont(ofSize: 12)
         
@@ -1263,9 +1296,7 @@ class DownloadsTableViewController: SileoViewController {
             DispatchQueue.main.async {
                 self.currentTaskStatus = message
                 self.detailsAttributedString?.append(NSAttributedString(string: message + "\n"))
-                if let details = self.detailsAttributedString {
-                    self.detailsTextView?.attributedText = self.transform(attributedString: details)
-                }
+                self.scheduleDetailsRefresh()
                 self.reloadControlsOnly()
             }
         }
@@ -1287,9 +1318,7 @@ class DownloadsTableViewController: SileoViewController {
     private func performInstallAction() {
         NSLog("SileoLog: startAction")
         
-        if let detailsAttributedString = self.detailsAttributedString {
-            detailsTextView?.attributedText = self.transform(attributedString: detailsAttributedString)
-        }
+        self.scheduleDetailsRefresh(scrollToEnd: false)
         
         DownloadManager.shared.aptRunning = true
         DownloadManager.shared.aptFinished = false
@@ -1355,14 +1384,7 @@ class DownloadsTableViewController: SileoViewController {
             let substring = NSMutableAttributedString(string: enhancedOutput, attributes: [NSAttributedString.Key.foregroundColor: textColor])
             DispatchQueue.main.async {
                 self.detailsAttributedString?.append(substring)
-                
-                guard let detailsAttributedString = self.detailsAttributedString else {
-                    return
-                }
-                
-                self.detailsTextView?.attributedText = self.transform(attributedString: detailsAttributedString)
-                
-                self.detailsTextView?.scrollRangeToVisible(NSRange(location: detailsAttributedString.string.count - 1, length: 1))
+                self.scheduleDetailsRefresh()
             }
         }, completionCallback: { status, finish, refresh in
             let restoreWasCancelled = restoreBatch != nil && BackupManager.shared.isCancelled

@@ -449,7 +449,7 @@ final class BackupProgressAlert: SileoPanelViewController {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     private func scheduleRender() {
-        guard !renderScheduled, !session.closed else { return }
+        guard !renderScheduled, !session.closed, !detachedFromUI else { return }
         renderScheduled = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
             guard let self = self else { return }
@@ -665,6 +665,11 @@ final class BackupProgressAlert: SileoPanelViewController {
             previous.session.closeSession()
         }
         DownloadManager.shared.backupTaskPanel = self
+        // 从“备份任务”菜单重新打开时，把被关窗时摘掉的 UI 刷新重新接回来。
+        detachedFromUI = false
+        if isViewLoaded {
+            session.onChange = { [weak self] in self?.scheduleRender() }
+        }
         super.present(from: host)
         if isViewLoaded { render() }
     }
@@ -867,7 +872,7 @@ final class BackupProgressAlert: SileoPanelViewController {
     }
 
     private func render() {
-        guard isViewLoaded else { return }
+        guard isViewLoaded, !detachedFromUI else { return }
         if deletionEntries != nil { renderBackupDeletion(); return }
         if roundRunning && !allowsPausing {
             table.onRemoveRow = nil
@@ -1026,7 +1031,15 @@ final class BackupProgressAlert: SileoPanelViewController {
         completionButtons.isHidden = action.isHidden && respringLater.isHidden
     }
 
+    /// 关窗后后台任务继续跑，但不要再往这个已经消失的弹窗里排版刷新，
+    /// 否则每来一次进度回调都白做一遍列表重建，还会拖慢正在安装的 dpkg。
+    private var detachedFromUI = false
+
     override func close(completion: (() -> Void)? = nil) {
+        detachedFromUI = true
+        renderScheduled = false
+        session.onChange = nil
+        // 队列的推进仍然靠 onRoundFinished，这里不能清掉它。
         super.close(completion: completion)
     }
 

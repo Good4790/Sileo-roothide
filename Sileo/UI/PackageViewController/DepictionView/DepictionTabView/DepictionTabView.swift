@@ -110,17 +110,27 @@ class DepictionTabView: DepictionBaseView, DepictionTabControlContainer {
                                          y: 38.0,
                                          width: highlightWidth,
                                          height: 2)
-        UIView.setAnimationsEnabled(false)
-        activeTabContent.frame = CGRect(x: 0, y: 40, width: self.bounds.width, height: activeTabContent.depictionHeight(width: self.bounds.width))
-        activeTabContent.layoutSubviews()
-        UIView.setAnimationsEnabled(true)
+        // 只关掉这次自身排版里的隐式动画。以前用的是全局 setAnimationsEnabled(false)，
+        // 会把同一帧里外面正在跑的动画（切 tab 的过渡、下拉关闭）一起掐掉。
+        UIView.performWithoutAnimation {
+            activeTabContent.frame = CGRect(x: 0, y: 40, width: self.bounds.width, height: activeTabContent.depictionHeight(width: self.bounds.width))
+            activeTabContent.layoutSubviews()
+        }
 
     }
 
     func tabTapped(_ tab: DepictionTabControl) {
-        FRUIView.animate(withDuration: 0.25) {
-            self.activeTab = self.tabViews.firstIndex(of: tab) ?? 0
-        }
+        let index = self.tabViews.firstIndex(of: tab) ?? 0
+        guard index != self.activeTab, self.tabContentViews.indices.contains(index) else { return }
+        // 内容在布局里是硬切的，直接换页会“啪”一下。新页淡入 0.2 秒、
+        // 高度在同一个动画块里补间，切换就有了连贯感。
+        self.activeTab = index
+        let content = self.tabContentViews[index]
+        content.alpha = 0
+        FRUIView.animate(withDuration: 0.2, delay: 0, options: [.curveEaseOut, .allowUserInteraction], animations: {
+            content.alpha = 1
+            self.superview?.layoutIfNeeded()
+        }, completion: nil)
     }
 
     var activeTab: Int = 0 {

@@ -492,10 +492,15 @@ class SileoPanelViewController: UIViewController {
         guard !isClosing else { return }
         isClosing = true
         view.endEditing(true)
+        // 如果是下拉手势关掉的，卡片已经在下面了：这时再把它拽回中间缩一下
+        // 就会“唰”地闪一下。这种情况让卡片留在当前位置直接淡出。
+        let dragged = abs(card.transform.ty) > 0.5
         UIView.animate(withDuration: 0.2, delay: 0, options: [.curveEaseIn]) {
             self.dimView.alpha = 0
             self.card.alpha = 0
-            self.card.transform = CGAffineTransform(scaleX: 0.96, y: 0.96)
+            if !dragged {
+                self.card.transform = CGAffineTransform(scaleX: 0.96, y: 0.96)
+            }
         } completion: { _ in
             self.dismiss(animated: false) {
                 completion?()
@@ -510,12 +515,13 @@ class SileoPanelViewController: UIViewController {
     var allowsInteractiveDismissal: Bool { true }
 
     @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
-        guard allowsInteractiveDismissal else { return }
+        guard allowsInteractiveDismissal, !isClosing else { return }
         let translation = max(0, gesture.translation(in: view).y)
         switch gesture.state {
         case .changed:
             card.transform = CGAffineTransform(translationX: 0, y: translation)
-            dimView.alpha = max(0.35, 1 - translation / 260)
+            // 下拉时遮罩要一直跟着变淡，不要到 0.35 就停住，否则手感是“拉不动了”。
+            dimView.alpha = max(0, 1 - translation / 240)
         case .ended, .cancelled:
             let velocity = gesture.velocity(in: view).y
             if translation > 80 || velocity > 700 {

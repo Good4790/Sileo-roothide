@@ -88,6 +88,12 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     private enum TranslationStatus: Equatable {
         case translating, done, failed
     }
+    /// 翻译是一次一段回来的，每段都换一棵新视图树会连闪好几下。
+    /// 合并节流：短时间内的多次 partial 只重绘一次，跨过间隔才再绘。
+    private var pendingTranslationRedraw = false
+    private var lastTranslationRedraw = Date.distantPast
+    private static let translationRedrawInterval: TimeInterval = 0.45
+
     private var translationStatus: TranslationStatus? {
         didSet {
             guard oldValue != translationStatus else { return }
@@ -157,7 +163,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
     }
 
     @discardableResult
-    private func renderDepiction(_ rawDepict: [String: Any], updatingMetadata: Bool) -> Bool {
+    private func renderDepiction(_ rawDepict: [String: Any], updatingMetadata: Bool, animated: Bool = true) -> Bool {
         let oldDepictView = depictionView
         guard let newDepictView = DepictionBaseView.view(dictionary: rawDepict, viewController: self, tintColor: nil, isActionable: false) else {
             return false
@@ -184,11 +190,22 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             }
         }
         
+        if !animated {
+            // 同一页面内的文字替换：新树直接盖上旧树，旧树立刻移除，
+            // 没有任何中间态，用户看不到跳动。
+            newDepictView.alpha = 1
+            self.depictionView = newDepictView
+            self.contentView.addSubview(newDepictView)
+            self.view.setNeedsLayout()
+            self.view.layoutIfNeeded()
+            oldDepictView?.removeFromSuperview()
+            return true
+        }
         newDepictView.alpha = 0.1
         self.depictionView = newDepictView
         self.contentView.addSubview(newDepictView)
         self.view.setNeedsLayout()
-        
+
         FRUIView.animate(withDuration: 0.25, animations: {
             oldDepictView?.alpha = 0
             newDepictView.alpha = 1
@@ -267,7 +284,7 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             // ready instead of leaving the page in its original language.
             self.translationResult = partial
             self.translationStatus = .translating
-            self.drawTranslation()
+            self.scheduleTranslationRedraw()
         }, completion: { [weak self] result, incomplete in
             guard let self = self, self.translationID == token, self.canTranslateDepiction else { return }
             self.translationWork = nil
@@ -276,6 +293,8 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
             if result != nil {
                 // A tab may already be on screen from a partial pass; the finished
                 // text replaces it even though the mode has not changed.
+                self.pendingTranslationRedraw = false
+                self.lastTranslationRedraw = Date()
                 self.renderedTranslationMode = .original
                 self.refreshDepictionTranslation()
             } else {
@@ -286,13 +305,38 @@ class PackageViewController: SileoViewController, PackageQueueButtonDataProvider
 
     /// Draw the current mode's translation, leaving the chosen tab and the
     /// reading position where they are.
+    /// 把短时间内的多次翻译重绘并成一次，宁可晚 0.4 秒，也不要连闪三次。
+    private func scheduleTranslationRedraw() {
+        let elapsed = Date().timeIntervalSince(lastTranslationRedraw)
+        guard elapsed < PackageViewController.translationRedrawInterval else {
+            lastTranslationRedraw = Date()
+            drawTranslation()
+            return
+        }
+        guard !pendingTranslationRedraw else { return }
+        pendingTranslationRedraw = true
+        let delay = PackageViewController.translationRedrawInterval - elapsed
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self = self, self.pendingTranslationRedraw else { return }
+            self.pendingTranslationRedraw = false
+            self.lastTranslationRedraw = Date()
+            self.drawTranslation()
+        }
+    }
+
     private func drawTranslation() {
         guard let result = translationResult else { return }
         let mode = translationMode
         guard mode != .original else { return }
         let depiction = mode == .compared ? result.compared : result.translated
         let offset = scrollView.contentOffset
-        guard renderDepiction(depiction, updatingMetadata: false) else {
+        // 翻译只是换文字，不是换页面：不做淡入淡出，直接把新树就位，
+        // 页面就不会一段一段地闪。
+        var rendered = false
+        UIView.performWithoutAnimation {
+            rendered = renderDepiction(depiction, updatingMetadata: false, animated: false)
+        }
+        guard rendered else {
             showOriginalDepiction()
             translationStatus = .failed
             return
