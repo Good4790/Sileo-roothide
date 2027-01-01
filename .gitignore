@@ -18,3 +18,4 @@
 
 # local design previews (not application assets)
 /Design/
+archive/deb/*.deb

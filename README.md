@@ -1,3 +1,26 @@
+# 飘散的烟定制版（RootHide / dpkg-arm64e）
+
+本仓库是 Sileo 2.5.1 的 RootHide 定制版，固定版本号 `2.5.1-20`、包名 `org.coolstar.sileo_2.5.1-20_iphoneos-arm64e`。
+变更与根因记录见 [docs/CHANGELOG.md](docs/CHANGELOG.md)，旧版 deb 存 `archive/deb/`（不入库）。
+
+## 四个增强功能（原生合并，设置页开关）
+
+| 功能 | 源码 | 说明 |
+|------|------|------|
+| 汉化补漏 | `Sileo/SileoEnhance/RoothideLogEnhancer.swift` | 补 `Sileo_Zh` 未覆盖的文案 |
+| 黄字拦截 | 同上 | 拦截 Sileo 的黄色告警行 |
+| dpkg-fill | `Sileo/SileoEnhance/DpkgFieldFixer.swift` | apt 完成后自动补 `status` 缺字段，缺才补、无缺跳过 |
+| 架构竖条 | `Sileo/SileoEnhance/ArchIndicator.swift` | 包 cell 左侧显示架构色条，按架构缓存不重复上色 |
+
+## 构建
+
+```bash
+# 需要 macOS（Xcode 15+）+ ldid + dpkg + xz + zstd
+./build_roothide.sh          # 产出 org.coolstar.sileo_2.5.1-20_iphoneos-arm64e.deb
+```
+
+CI 走 `.github/workflows/roothide-arm64e.yml`，`runner` 可选 `macos-14` / `macos-13` / `macos-15`（默认 `macos-15` 排队久，一般派 `macos-14`）。
+
 # Sileo
 [![Build](https://github.com/Sileo/Sileo/actions/workflows/main.yml/badge.svg)](https://github.com/Sileo/Sileo/actions/workflows/main.yml)
 
